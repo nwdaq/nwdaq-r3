@@ -1,4 +1,4 @@
-## Plug-in unit PCB dimensions
+# Plug-in unit PCB dimensions
 
 A single plug-in unit comprises of at least these components:
 
@@ -13,10 +13,10 @@ PCB is used, helper connectors, PCB cover, etc.
 
 The basic dimensions of a plug-in unit are depicted below:
 
-![Dimensions of a plug-in unit main PCB](figures/pcb-dimensions.svg)
+![Dimensions of a plug-in unit main PCB](../assets/figures/pcb-dimensions.svg)
 
 
-### PCB dimensions
+## PCB dimensions
 
 The PCB SHOULD have rectangular shape, MUST be ``100 mm`` wide and SHOULD be ``73 mm`` long.
 PCB to front panel gap SHOULD be ``2.54 mm`` and PCB to backplane distance SHOULD be ``12.5 mm``.
@@ -33,7 +33,7 @@ This distance is optimized for *TE Metral* connectors.
 > Observe isolation clearance between the PCB and the front panel.
 
 
-### PCB clearances
+## PCB clearances
 
 On both sides of the PCB, there is a space reserved for card guide grooves, which MOST NOT contain any
 components on front and back PCB sides. The reserved space MUST be at least ``3 mm`` wide and it is recommended
@@ -41,14 +41,14 @@ to place a mask-free exposed copper pour at least on the outer ``2 mm`` of the P
 is used, it MUST be connected to the chassis ground (``CH`` pin on the ``JM0`` and ``JM7`` backplane connector).
 
 
-### PCB mounting holes
+## PCB mounting holes
 
 There are two mounting holes on the PCB which are used to fasten front panel angle brackets. These holes MUST
 have a diameter of ``2.7 mm`` to accomodate ``M2.5`` bolts. Holes are positioned ``6.11 mm`` from the front panel
 and are spaced ``88.90 mm`` apart, centered on the PCB. Refer to the figure above for hole positions.
 
 
-### PCB components maximum height
+## PCB components maximum height
 
 Considering the PCB thickness of ``1.60 mm``, PCB surface to the module boundary/``HP`` distance is:
 

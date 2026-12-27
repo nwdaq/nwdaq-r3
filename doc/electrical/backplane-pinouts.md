@@ -24,7 +24,7 @@ rules regarding the connector usage and future-proofing of the platform:
 No power or communication redundancy is available if only JM0 is used. Signal placement on the connector
 is optimized to allow using PCBs made with simple processes, 2 or 4 layer.
 
-![Backplane connector pinout and suggested routing - JM0](figures/jm0.svg)
+![Backplane connector pinout and suggested routing - JM0](../assets/figures/jm0.svg)
 
 ``JM0`` backplane connector signal description:
 
@@ -53,7 +53,7 @@ For units with higher data transfer requirements, ``100Base-T1/1GBase-T1`` inter
 > A power sourcing unit may only supply the first ``VBUS_LP`` power bus, leaving such unit unpowered.
 > Hence, when ``JM1`` connector is used, ``JM0`` MUST also be used.
 
-![Backplane connector pinout and suggested routing - JM1](figures/jm1.svg)
+![Backplane connector pinout and suggested routing - JM1](../assets/figures/jm1.svg)
 
 
 ``JM1`` backplane connector signal description:
@@ -80,7 +80,7 @@ signalling are:
 * a clock distribution unit using ``JM2`` lanes to distribute differential clock to neighboring units
 
 
-![Backplane connector pinout and suggested routing - JM2](figures/jm2.svg)
+![Backplane connector pinout and suggested routing - JM2](../assets/figures/jm2.svg)
 
 ``JM2`` backplane connector signal description:
 
@@ -109,7 +109,7 @@ and a ``nwdaq-pbus`` single-wire bus to communicate all power sources/sinks on t
 > and ``JM7`` connectors and use whatever is available, or, use ``JM7`` when available to sink higher power levels
 > while fall-backing to ``JM0/JM1`` when only ``VBUS_LP`` is available.
 
-![Backplane connector pinout and suggested routing - JM7](figures/jm7.svg)
+![Backplane connector pinout and suggested routing - JM7](../assets/figures/jm7.svg)
 
 
 ``JM7`` backplane connector signal description:

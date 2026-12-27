@@ -1,4 +1,4 @@
-## Horizontal rail position and side panel dimensions
+# Horizontal rail position and side panel dimensions
 
 The *platform* uses only 3U high subracks. Height of the subrack assembly is ``132.35 mm``.
 
@@ -10,7 +10,7 @@ Width of the subrack is variable. The following rules must be respected:
 - there is an additional ``0.5 HP`` at the end of the rail
 
 
-![Front horizontal rails with rack-mountable side panels (drawing not to scale)](figures/horizontal-rails.svg)
+![Front horizontal rails with rack-mountable side panels (drawing not to scale)](../assets/figures/horizontal-rails.svg)
 
 
 
@@ -25,7 +25,7 @@ in the subrack assembly. Table below lists some common combinations and rail len
 
 Side view of the subrack with the corresponding dimensions is pictured below.
 
-![Side panel with horizontal rails attached, side view](figures/side-view.svg)
+![Side panel with horizontal rails attached, side view](../assets/figures/side-view.svg)
 
 
 

@@ -1,0 +1,54 @@
+[project]
+site_name = "nwdaq-r3"
+site_description = "nwDAQ-R3 platform specification"
+site_author = "Marek Koza"
+site_url = "https://doc.nwdaq.com/r3/"
+repo_url = "https://github.com/nwdaq/nwdaq-r3"
+edit_uri = "edit/master/doc/"
+docs_dir = "doc"
+site_dir = "build"
+extra_css = ["css/extra.css"]
+
+# The nav is the single source of truth for both the HTML site and the PDF
+# (SConstruct linearises it into one document). Each section is a directory
+# whose index.md is the section landing page.
+nav = [
+	{ "Introduction" = "index.md" },
+	{ "Mechanical design" = [
+		"mechanical/index.md",
+		"mechanical/horizontal-rails.md",
+		"mechanical/front-panels.md",
+		"mechanical/plug-in-units.md",
+	] },
+	{ "Electrical design" = [
+		"electrical/index.md",
+		"electrical/backplane-connections.md",
+		"electrical/backplane-pinouts.md",
+		"electrical/power-bus-filtering.md",
+		"electrical/hotplug.md",
+		"electrical/card-detect.md",
+		"electrical/grounding.md",
+	] },
+	{ "Communication protocols" = [
+		"protocols/index.md",
+		"protocols/nbus2-dll.md",
+	] },
+	{ "Application information" = [
+		"application/index.md",
+		"application/front-panel-connectors.md",
+	] },
+	{ "Parts cross reference" = "parts.md" },
+	{ "List of abbreviations" = "abbreviations.md" },
+	{ "Contributing and feedback" = "contributing.md" },
+]
+
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.pymdownx.details]
+[project.markdown_extensions.pymdownx.superfences]
+[project.markdown_extensions.gfm_admonition]
+[project.markdown_extensions.tables]
+
+[project.theme]
+variant = "classic"
+features = [
+]

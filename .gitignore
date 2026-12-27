@@ -1,0 +1,11 @@
+# zensical documentation build
+/venv/
+/build/
+.cache/
+
+# generated product-link QR code (built by SConstruct with qrencode)
+doc/assets/qr.svg
+
+# scons documentation build (the PDF itself lands in out/<version>/)
+.sconsign.dblite
+__pycache__/

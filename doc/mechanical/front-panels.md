@@ -1,4 +1,4 @@
-## Plug-in unit front panels
+# Plug-in unit front panels
 
 The cceptable thickness of the front panel is 2, 2.5 and 3 mm. Width of the front panel is calculated as
 ``n * 20.32 - 0.30 mm``, where ``n`` represents the width of the unit in modules with each module being ``20.32 mm``
@@ -18,5 +18,5 @@ the left (and second HP from the right for 2-module and wider units). The holes 
 vertical distance is ``122.5 mm``.
 
 
-![Front panel for 1 module wide plug-in unit](figures/front-panel-1m.svg)
+![Front panel for 1 module wide plug-in unit](../assets/figures/front-panel-1m.svg)
 

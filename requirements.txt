@@ -1,2 +1,6 @@
-sphinx_rtd_theme==2.0.0
-sphinxcontrib-jquery==4.1
+# Documentation toolchain: zensical renders the HTML site, SCons drives the PDF
+# build (pandoc + WeasyPrint; pandoc itself is a system package).
+zensical>=0.0.65
+markdown-gfm-admonition>=0.3
+weasyprint>=60
+SCons>=4.4

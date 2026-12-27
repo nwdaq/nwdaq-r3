@@ -50,7 +50,7 @@ On the **physical layer** (L1) level, the bus uses ``CAN 2.0b`` signalling as sp
 Common CAN transceivers can be used to access the ``nwdaq-nbus2`` bus. CAN MAC is not used.
 
 Detailed description of the ``nwdaq-nbus2`` protocol on the MAC and higher levels can be found in the
-corresponding section [nbus2 data link layert](nbus2-dll.md).
+corresponding section [nbus2 data link layer](../protocols/nbus2-dll.md).
 
 > [!note]
 > There is also a legacy possibility of tunneling ``nqdaq-nbus2`` over a real ``CAN 2.0b`` bus.
@@ -85,7 +85,7 @@ the backplane connector and wiring and maintains availability of the bus power i
 same applies to sourcing units which are required to source power in a CC/CV manner, limiting the current to ``4 A``
 per ``VBUS_LP``. This protects the unit itself from possible bus shorts.
 
-![Graphical representation of power availability levels for ``VBUS_LP`` and ``VBUS_HP``](figures/power-availability.svg)
+![Graphical representation of power availability levels for ``VBUS_LP`` and ``VBUS_HP``](../assets/figures/power-availability.svg)
 
 > [!note]
 > For practical reasons, ``VBUS_LP`` voltage levels are compatible with USB 2.0 and USB 3.0 voltages and it can

@@ -65,7 +65,7 @@ the input filter capacitance, if any.
 
 In all other circumstances, a proper integrated circuit managing UVLO (under-voltage lockout), OVP (over-voltage
 protection), inrush current limiting, OCP (over-current protection) and delayed turn-on SHOULD be used.
-Refer to the [parts cross reference](parts.md) for suggestions.
+Refer to the [parts cross reference](../parts.md) for suggestions.
 
 > [!caution]
 > With the simplest possible solution, no UVLO is provided. The unit MUST handle under-voltage by any other

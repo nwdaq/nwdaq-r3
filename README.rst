@@ -13,7 +13,21 @@ gather data, we aim to promote a safer and more sustainable world for everyone.
 Building
 ==================
 
-``sphinx-build -b singlehtml doc/ doc/build``
+The specification is authored in Markdown in ``doc/`` and built with `Zensical <https://zensical.org/>`_
+into a browsable HTML site, and with pandoc + WeasyPrint (driven by the ``SConstruct``) into a single PDF.
+Required: ``pandoc``, ``qrencode`` and the Python packages listed in ``requirements.txt``.
+
+.. code-block:: sh
+
+   python3 -m venv venv && . venv/bin/activate
+   pip install -r requirements.txt
+
+   zensical build   # HTML site in build/
+   zensical serve   # ... or a live preview
+   scons pdf        # single PDF in out/<version>/nwdaq-r3-<version>-doc.pdf
+   scons doc        # both the HTML site and the PDF
+
+The published HTML version is available at https://doc.nwdaq.com/r3/.
 
 
 
