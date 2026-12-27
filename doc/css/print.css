@@ -1,0 +1,454 @@
+/*
+ * Paged-media stylesheet for the documentation PDF (pandoc + WeasyPrint).
+ *
+ * The look (font family, heading colours, ...) comes from the site's own
+ * extra.css, which is loaded before this file so the PDF matches the HTML
+ * version. This file only adds what print needs: page geometry, page numbers,
+ * page breaks and a few block styles that have no HTML-site equivalent.
+ *
+ * Unlike the plumcore template this file is derived from, there is no logo or
+ * footer image: the running header carries the project name only and the page
+ * furniture is drawn with CSS rules alone, so the template drops into a project
+ * that has no branding assets.
+ */
+
+@page {
+	size: A4;
+	/* extra top/bottom margin leaves room for the page header and footer */
+	margin: 30mm 20mm 25mm 20mm;
+
+	/* Top right: the current top-level section name, aligned with the brand mark
+	   above the series bar and mirrored out towards the corner. */
+	@top-right {
+		content: string(section);
+		vertical-align: top;
+		padding-top: 8mm;
+		margin-right: -10mm;
+		font-family: "roboto", sans-serif;
+		font-size: 8.5pt;
+		color: #667;
+	}
+
+	/* Bottom left: document version and build stamp (injected running element). */
+	@bottom-left {
+		content: element(pdffooter);
+		vertical-align: top;
+		padding-top: 2mm;
+		margin-left: -10mm;
+	}
+
+	/* Bottom right: "Page x of y". */
+	@bottom-right {
+		content: "Page " counter(page) " of " counter(pages);
+		vertical-align: top;
+		padding-top: 2mm;
+		font-family: "roboto", sans-serif;
+		font-size: 8.5pt;
+		color: #666;
+	}
+}
+
+/* Title page: the section name (a margin box, which the front-matter mask cannot
+   cover) is dropped here; the brand mark and series bar are fixed elements hidden
+   by that mask. The footer stays, as on every other page. */
+@page :first {
+	@top-right { content: none; }
+}
+
+/* Landscape pages. A page opts in by wrapping its content in a fenced div,
+   `::: landscape ... :::` (e.g. a wide BOM table). The named page forces a break
+   before and after, so that content gets its own landscape sheet(s), while the
+   general @page rules above -- margins, header, footer -- still apply. */
+@page landscape {
+	size: A4 landscape;
+}
+
+.landscape {
+	page: landscape;
+}
+
+/* Running footer element (bottom-left): version and build stamp. */
+.pdf-running-footer {
+	position: running(pdffooter);
+	font-family: "roboto", sans-serif;
+	font-size: 7.5pt;
+	line-height: 1.3;
+	color: #666;
+	white-space: nowrap;
+}
+
+/*
+ * Page header furniture, repeated on every page. These are position:fixed boxes,
+ * which WeasyPrint paints on every page and which -- stretched past the content
+ * box into the margins with negative offsets -- can reach the page edges, unlike a
+ * margin box confined to its corner. Injected before the body by the SConstruct
+ * build step; the series bar's colour and label come from zensical.toml.
+ */
+
+/* nwDAQ brand mark, top-left, above the series bar. Same thin grey sans as the
+   document title. Positioned into the top margin, aligned with the content left
+   edge (left: 0 = inside the side margin). */
+.pdf-brand {
+	position: fixed;
+	z-index: 2;
+	top: -21mm;
+	left: 0;
+	font-family: "roboto", sans-serif;
+	font-weight: 400;
+	font-size: 16pt;
+	line-height: 1;
+	color: #aaa;
+}
+
+/* Product-series bar: a 4mm full-bleed colour band carrying the series name in
+   white, just below the brand mark. It bleeds to both page edges across the side
+   margins; its label is padded in to sit above the content left edge. */
+.pdf-series-bar {
+	position: fixed;
+	z-index: 2;
+	top: -15mm;
+	left: -20mm;
+	right: -20mm;
+	height: 4mm;
+	box-sizing: border-box;
+	padding-left: 20mm;
+	font-family: "roboto", sans-serif;
+	font-weight: 400;
+	font-size: 7.5pt;
+	line-height: 4mm;
+	letter-spacing: 0.4pt;
+	color: #fff;
+}
+
+/*
+ * Front matter (docs root index.md, prepended only to the PDF, ahead of the
+ * table of contents). The pandoc title block is hidden in favour of it. Unlike
+ * the numbered chapters, the front matter flows: its sections are not each forced
+ * onto a fresh page, so the overview reads as opening pages rather than one
+ * heading per sheet, and the table of contents follows on a new page.
+ */
+header#title-block-header {
+	display: none;
+}
+
+/* The front matter's own title (index.md's H1). It opens the document, so it
+   must not force a page break before it (which would leave a blank first page)
+   nor publish itself into the running header. Higher specificity than the global
+   h1 rules below. The top padding clears the doodle band (padding, not a margin:
+   a top margin would collapse through the front section and move it, and the
+   doodle anchored to it, down the page). */
+section.pdf-front > h1:first-of-type {
+	break-before: avoid;
+	string-set: none;
+	margin: 0 0 4mm;
+	padding-top: 18mm;
+	font-size: 40pt;
+	font-weight: 400;
+	line-height: 1.1;
+	color: #888 !important;
+}
+
+/* Full-width series bar under the document title: the same coloured band and
+   white label as the running header (colour injected inline by the build), but
+   thicker with a larger font. It bleeds to both page edges across the side
+   margins and its label is padded in to sit above the content left edge. */
+section.pdf-front .pdf-title-bar {
+	margin: 2mm -25mm 9mm;
+	height: 9mm;
+	box-sizing: border-box;
+	padding-left: 25mm;
+	font-family: "roboto", sans-serif;
+	font-weight: 400;
+	font-size: 1.5em;
+	letter-spacing: 0.6pt;
+	color: #fff;
+}
+
+/* Title page doodle band, 210 x 40 mm from the corner of the paper (offsets from
+   the content box include the 30mm top and 20mm side page margins). The tiles are
+   large and rotated to hide their repetition: a layer larger than the band,
+   centred on it, rotated and clipped by it. */
+.pdf-doodle {
+	position: absolute;
+	z-index: 2;
+	top: -30mm;
+	left: -20mm;
+	width: 210mm;
+	height: 40mm;
+	overflow: hidden;
+	opacity: 0.5;
+}
+
+.pdf-doodle div {
+	position: absolute;
+	left: -95mm;
+	top: -175mm;
+	width: 400mm;
+	height: 400mm;
+	background: url(../assets/doodle-tile.svg) repeat;
+	background-size: 150mm 150mm;
+	transform: rotate(10deg);
+}
+
+/* Let the rest of the front matter flow instead of breaking a page per section,
+   and start the table of contents on the page after it. */
+section.pdf-front h2,
+section.pdf-front h3 {
+	break-before: avoid;
+}
+
+section.pdf-front {
+	position: relative;
+	/* Above the fixed header furniture (z-index:2) so the mask below can hide it
+	   on the title page. */
+	z-index: 3;
+	break-after: page;
+}
+
+/*
+ * Keep the title page clean: mask the fixed header furniture (brand mark + series
+ * bar) on the first page only. Those are position:fixed so they repeat on every
+ * page and cannot be selected per page; @page :first only clears the margin boxes.
+ * This opaque strip is anchored to the front section (position:absolute inside
+ * it), so it paints on the section's first page alone -- bleeding up into the top
+ * margin and past the side edges to cover the furniture there -- and leaves the
+ * header on every later page. The front section's stacking context (z-index:3)
+ * sits above the furniture's (z-index:2), so the strip covers it.
+ */
+section.pdf-front::before {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	top: -31mm;
+	left: -26mm;
+	right: -26mm;
+	height: 41mm;
+	background: #fff;
+}
+
+/* Front matter images span the full content width. pandoc may inline an image
+   as an <svg> (with its own mm width/height) or leave it a plain <img>, so size
+   both. */
+section.pdf-front img,
+section.pdf-front svg {
+	width: 100%;
+	height: auto;
+}
+
+/* Publish each top-level section's title into the top-right running header. */
+h1:not(.title) {
+	string-set: section content(text);
+}
+
+/* Headings take the product-series colour, darkened a little for contrast on
+   white (both injected by the build from zensical.toml). !important overrides the
+   web stylesheet's own !important heading colour; the larger front-matter title
+   keeps its grey via its more specific rule above, and this also colours the
+   "Contents" heading, which is a plain H1. */
+h1 {
+	color: var(--series-color-dark) !important;
+}
+
+body {
+	font-size: 10.5pt;
+	line-height: 1.5;
+	color: #222;
+	/* extra.css sets a very light weight (200) for the web; bump it a little
+	   for print legibility on paper. */
+	font-weight: 300;
+}
+
+/* Each top-level document (a numbered section) and each second-level section
+   starts on a fresh page. */
+h1,
+h2 {
+	break-before: page;
+}
+
+/* ...except a subsection heading that directly follows its chapter heading (a
+   section whose landing page opens with an H2, no intervening content): keep it
+   on the chapter's page rather than leaving the H1 stranded above a blank break. */
+h1 + h2 {
+	break-before: avoid;
+}
+
+/* The document title and the table of contents stay on the opening pages. */
+header#title-block-header h1.title {
+	break-before: auto;
+	font-size: 26pt;
+	margin-top: 30mm;
+}
+
+#TOC {
+	break-before: auto;
+}
+
+/* "Contents" heading above the table of contents. It is a normal H1 (so it
+   matches the chapter headings' style) injected just before the TOC, but it
+   opens page two after the cover's break, so it must neither force another page
+   break nor publish itself into the running header. */
+h1.toc-heading {
+	break-before: avoid;
+	string-set: none;
+	margin-top: 0;
+}
+
+h1, h2, h3, h4 {
+	break-after: avoid;
+}
+
+/* Tables are intentionally omitted: a table taller than a page must be allowed to
+   break, and keeping it whole would otherwise force a page break before it (e.g.
+   the BOM table jumping to a fresh page below its heading). Its <thead> repeats on
+   each page automatically. */
+pre, blockquote, figure {
+	break-inside: avoid;
+}
+
+pre {
+	background: #f4f4f4;
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 0.6em 0.8em;
+	font-size: 8.5pt;
+	white-space: pre-wrap;
+	word-wrap: break-word;
+}
+
+/* Inline code, GitHub-style: a light grey rounded pill. */
+code {
+	font-family: "DejaVu Sans Mono", monospace;
+	font-size: 0.85em;
+	background: #eff1f3;
+	border-radius: 3px;
+	padding: 0.12em 0.35em;
+}
+
+/* Code inside a fenced block already sits on the block's own background, so drop
+   the inline pill styling to avoid a box within a box. */
+pre code {
+	background: none;
+	border-radius: 0;
+	padding: 0;
+	font-size: inherit;
+}
+
+/* GitHub-style alerts / admonitions. Pandoc's gfm reader turns a `> [!TYPE]`
+   blockquote into <div class="TYPE"><div class="title">…</div>…</div>; the HTML
+   site styles these via its own theme, so these rules give the PDF an equivalent
+   callout: a tinted panel with a coloured left accent and a coloured title. */
+div.note, div.tip, div.important, div.warning, div.caution {
+	--admonition-color: #57606a;
+	break-inside: avoid;
+	margin: 1em 0;
+	padding: 0.5em 0.9em;
+	border: 1px solid #d0d7de;
+	border-left: 4px solid var(--admonition-color);
+	border-radius: 3px;
+	background: #f6f8fa;
+	page-break-inside: avoid;
+}
+
+div.note      { --admonition-color: #0969da; }
+div.tip       { --admonition-color: #1a7f37; }
+div.important { --admonition-color: #8250df; }
+div.warning   { --admonition-color: #9a6700; }
+div.caution   { --admonition-color: #cf222e; }
+
+div.note > .title, div.tip > .title, div.important > .title,
+div.warning > .title, div.caution > .title {
+	margin: 0 0 0.3em 0;
+	font-family: "roboto", sans-serif;
+	font-weight: 700;
+	color: var(--admonition-color);
+}
+
+div.note > .title p, div.tip > .title p, div.important > .title p,
+div.warning > .title p, div.caution > .title p {
+	margin: 0;
+}
+
+/* Collapse the margins of the alert's body paragraphs so the panel stays tight. */
+div.note > p:last-child, div.tip > p:last-child, div.important > p:last-child,
+div.warning > p:last-child, div.caution > p:last-child {
+	margin-bottom: 0;
+}
+
+/* Side-by-side columns. Nested fenced divs (::: cols wrapping ::: col children)
+   keep the column contents as real Markdown; flexbox lays them out side by side,
+   top-aligned. Used for the manufacturer / signature block, where the logo is a
+   plain Markdown image, sized here since Markdown cannot. */
+.cols {
+	display: flex;
+	align-items: flex-start;
+	gap: 8mm;
+	margin: 1em 0;
+	font-size: 80%;
+}
+
+/* .col columns share the leftover width equally; .col-fixed columns take only the
+   width their content needs (no grow, no shrink). */
+.cols .col {
+	flex: 1 1 0;
+}
+
+.cols .col-fixed {
+	flex: 0 0 auto;
+}
+
+.cols p {
+	margin: 0;
+}
+
+/* Blank-line paragraph break inside a column (e.g. above IČO/DIČ) becomes a gap. */
+.cols .col p + p,
+.cols .col-fixed p + p {
+	margin-top: 1em;
+}
+
+table {
+	border-collapse: collapse;
+	width: 100%;
+	font-size: 8.5pt;
+	/* Auto layout so each column takes the width its content needs -- narrow
+	   columns (Qty, Flags, DNP, ...) stay narrow and the text-heavy ones (refs,
+	   MPN) take the slack -- while overflow-wrap on the cells (below) keeps long
+	   unspaced strings from pushing the table off the page. */
+	table-layout: auto;
+}
+
+th, td {
+	border: 1px solid #bbb;
+	padding: 0.3em 0.5em;
+	text-align: left;
+	vertical-align: top;
+}
+
+/* Data cells break long unspaced strings (comma-joined refs, part numbers) so a
+   wide generated table wraps within the page rather than overflowing it, and so
+   auto layout can shrink such a column. Headers are left alone: they wrap only at
+   spaces (words kept whole), so every column stays at least as wide as its title
+   and short columns like Qty, Flags or DNP stay narrow but readable. */
+td {
+	overflow-wrap: anywhere;
+}
+
+img {
+	max-width: 100%;
+}
+
+a {
+	color: #235;
+	text-decoration: none;
+}
+
+/* Table of contents: readable, no bullets. */
+#TOC ul {
+	list-style: none;
+	padding-left: 1em;
+}
+
+ul {
+	padding-left: 1em;
+}
+

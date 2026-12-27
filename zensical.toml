@@ -42,6 +42,14 @@ nav = [
 	{ "Contributing and feedback" = "contributing.md" },
 ]
 
+# Product-line branding, consumed by the PDF build (SConstruct) for the page
+# header and available to page macros as {{ nwdaq_series }} / {{ nwdaq_series_color }}.
+# nwdaq_series_title overrides the "<series> series" label under the PDF title.
+[project.extra]
+nwdaq_series = "A subrack platform"
+nwdaq_series_title = "A subrack platform"
+nwdaq_series_color = "#729fcf"
+
 [project.markdown_extensions.admonition]
 [project.markdown_extensions.pymdownx.details]
 [project.markdown_extensions.pymdownx.superfences]
