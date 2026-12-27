@@ -24,7 +24,7 @@
 		vertical-align: top;
 		padding-top: 8mm;
 		margin-right: -10mm;
-		font-family: "roboto", sans-serif;
+		font-family: "Maple Mono", monospace;
 		font-size: 8.5pt;
 		color: #667;
 	}
@@ -42,7 +42,7 @@
 		content: "Page " counter(page) " of " counter(pages);
 		vertical-align: top;
 		padding-top: 2mm;
-		font-family: "roboto", sans-serif;
+		font-family: "Maple Mono", monospace;
 		font-size: 8.5pt;
 		color: #666;
 	}
@@ -70,7 +70,7 @@
 /* Running footer element (bottom-left): version and build stamp. */
 .pdf-running-footer {
 	position: running(pdffooter);
-	font-family: "roboto", sans-serif;
+	font-family: "Maple Mono", monospace;
 	font-size: 7.5pt;
 	line-height: 1.3;
 	color: #666;
@@ -93,7 +93,7 @@
 	z-index: 2;
 	top: -21mm;
 	left: 0;
-	font-family: "roboto", sans-serif;
+	font-family: "Maple Mono", monospace;
 	font-weight: 400;
 	font-size: 16pt;
 	line-height: 1;
@@ -112,7 +112,7 @@
 	height: 4mm;
 	box-sizing: border-box;
 	padding-left: 20mm;
-	font-family: "roboto", sans-serif;
+	font-family: "Maple Mono", monospace;
 	font-weight: 400;
 	font-size: 7.5pt;
 	line-height: 4mm;
@@ -157,7 +157,7 @@ section.pdf-front .pdf-title-bar {
 	height: 9mm;
 	box-sizing: border-box;
 	padding-left: 25mm;
-	font-family: "roboto", sans-serif;
+	font-family: "Maple Mono", monospace;
 	font-weight: 400;
 	font-size: 1.5em;
 	letter-spacing: 0.6pt;
@@ -253,8 +253,7 @@ body {
 	font-size: 10.5pt;
 	line-height: 1.5;
 	color: #222;
-	/* extra.css sets a very light weight (200) for the web; bump it a little
-	   for print legibility on paper. */
+	/* Maple Mono Light, as on the site (extra.css). */
 	font-weight: 300;
 }
 
@@ -317,7 +316,7 @@ pre {
 
 /* Inline code, GitHub-style: a light grey rounded pill. */
 code {
-	font-family: "DejaVu Sans Mono", monospace;
+	font-family: "Maple Mono", monospace;
 	font-size: 0.85em;
 	background: #eff1f3;
 	border-radius: 3px;
@@ -358,7 +357,7 @@ div.caution   { --admonition-color: #cf222e; }
 div.note > .title, div.tip > .title, div.important > .title,
 div.warning > .title, div.caution > .title {
 	margin: 0 0 0.3em 0;
-	font-family: "roboto", sans-serif;
+	font-family: "Maple Mono", monospace;
 	font-weight: 700;
 	color: var(--admonition-color);
 }

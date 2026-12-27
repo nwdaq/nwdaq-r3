@@ -1,0 +1,8 @@
+Maple Mono (https://github.com/subframe7536/maple-font), version 7.900
+Copyright 2022 The Maple Mono Project Authors
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+The license is available with a FAQ at https://openfontlicense.org
+
+The WOFF2 files in this directory are unmodified conversions of the upstream
+TTF releases (fonttools ttLib.woff2 compress).

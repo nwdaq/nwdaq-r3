@@ -58,5 +58,7 @@ nwdaq_series_color = "#729fcf"
 
 [project.theme]
 variant = "classic"
+# Maple Mono is bundled (doc/css/extra.css); do not load the default Google font.
+font = false
 features = [
 ]

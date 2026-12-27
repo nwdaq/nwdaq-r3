@@ -1,6 +1,55 @@
+/* Maple Mono (OFL, see assets/fonts/OFL.txt), bundled so the site does not
+   depend on it being installed; the PDF build embeds the same files. */
+@font-face {
+	font-family: "Maple Mono";
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+	src: local("Maple Mono Light"), url(../assets/fonts/MapleMono-Light.woff2) format("woff2");
+}
+
+@font-face {
+	font-family: "Maple Mono";
+	font-weight: 300;
+	font-style: italic;
+	font-display: swap;
+	src: local("Maple Mono Light Italic"), url(../assets/fonts/MapleMono-LightItalic.woff2) format("woff2");
+}
+
+@font-face {
+	font-family: "Maple Mono";
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	src: local("Maple Mono Regular"), url(../assets/fonts/MapleMono-Regular.woff2) format("woff2");
+}
+
+@font-face {
+	font-family: "Maple Mono";
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+	src: local("Maple Mono Bold"), url(../assets/fonts/MapleMono-Bold.woff2) format("woff2");
+}
+
+@font-face {
+	font-family: "Maple Mono";
+	font-weight: 700;
+	font-style: italic;
+	font-display: swap;
+	src: local("Maple Mono Bold Italic"), url(../assets/fonts/MapleMono-BoldItalic.woff2) format("woff2");
+}
+
+/* The theme's text and code font variables, so the whole site (body, nav,
+   code) uses Maple Mono rather than the theme default. */
+:root {
+	--md-text-font: "Maple Mono";
+	--md-code-font: "Maple Mono";
+}
+
 body {
-	font-family: "roboto", sans-serif;
-	font-weight: 200;
+	font-family: "Maple Mono", monospace;
+	font-weight: 300;
 
 }
 
@@ -16,7 +65,7 @@ body {
 }
 
 .subtopic {
-	font-weight: 200;
+	font-weight: 300;
 	color: blue;
 	font-size: 140%;
 }
