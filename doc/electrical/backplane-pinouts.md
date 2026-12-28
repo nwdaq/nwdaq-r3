@@ -30,7 +30,7 @@ is optimized to allow using PCBs made with simple processes, 2- or 4-layer.
 
 |Signal     |Description                                          |
 |-----------|-----------------------------------------------------|
-|CD         |Card detect. Connect resistor to GND or VBUS_LP. See [card detection](card-detect.md) section. |
+|CD         |Card detect. Resistor to GND on the backplane, defines the ``VBUS_LP`` current limit. See [card detection](card-detect.md) section. |
 |CH         |Chassis ground. See [grounding concept](grounding.md). |
 |GND        |Plug-in unit main ground connection. |
 |VBUS_LP    |Low-power bus connection |
@@ -93,7 +93,7 @@ signaling are:
 
 ## JM7
 
-``JM7`` connector provides a high power ``VBUS_HP`` bus capable of delivering a maximum of ``10 A`` at a ``28 V``
+``JM7`` connector provides a high power ``VBUS_HP`` bus capable of delivering a maximum of ``8 A`` at a ``28 V``
 nominal voltage (``26.4 V`` centered when the power sources/sinks are in regulation).
 
 Additionally, it provides a separate chassis ground connection, a separate card detect input/output
@@ -116,7 +116,7 @@ and a ``nwdaq-pbus`` single-wire bus to communicate all power sources/sinks on t
 
 |Signal     |Description                                          |
 |-----------|-----------------------------------------------------|
-|CD         |Card detect. Connect resistor to GND or VBUS_LP. See [card detection](card-detect.md) section. |
+|CD         |Card detect. Resistor to GND on the backplane, defines the ``VBUS_HP`` current limit. See [card detection](card-detect.md) section. |
 |CH         |Chassis ground. See [grounding concept](grounding.md). |
 |GND        |Plug-in unit main ground connection. |
 |VBUS_HP    |High-power bus connection |

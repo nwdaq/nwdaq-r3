@@ -61,7 +61,7 @@ an over-current protection and a ``5 V`` TVS diode MAY be used as an over-voltag
 If the input capacitance of the unit power bus input is less than ``100 uF``,
 a simple high-side MOSFET with a gate capacitor can be used for inrush current limiting and delayed turn-on.
 If the input capacitance is ``1 uF`` or less, inrush current limiting is not mandatory. This capacitance includes
-the input filter capacitance, if any.
+the input filter capacitance, if any (see [power bus filtering](../application/power-bus-filtering.md)).
 
 In all other circumstances, a proper integrated circuit managing UVLO (under-voltage lockout), OVP (over-voltage
 protection), inrush current limiting, OCP (over-current protection) and delayed turn-on SHOULD be used.

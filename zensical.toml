@@ -24,7 +24,6 @@ nav = [
 		"electrical/index.md",
 		"electrical/backplane-connections.md",
 		"electrical/backplane-pinouts.md",
-		"electrical/power-bus-filtering.md",
 		"electrical/hotplug.md",
 		"electrical/card-detect.md",
 		"electrical/grounding.md",
@@ -36,6 +35,7 @@ nav = [
 	{ "Application information" = [
 		"application/index.md",
 		"application/front-panel-connectors.md",
+		"application/power-bus-filtering.md",
 	] },
 	{ "Parts cross reference" = "parts.md" },
 	{ "List of abbreviations" = "abbreviations.md" },

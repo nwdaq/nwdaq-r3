@@ -26,7 +26,7 @@ table lists all connections within the particular backplane connector.
 |JM4        |Reserved | |
 |JM5        |Reserved | |
 |JM6        |Reserved | |
-|JM7        |High power bus             |Carries signals and buses for high power units. ``VBUS_HP`` high power bus capable of delivering ``10 A`` at ``28.8 V`` maximum, ``nwdaq-pbus`` power resource bus, card detect input/output and a chassis ground connection. |
+|JM7        |High power bus             |Carries signals and buses for high power units. ``VBUS_HP`` high power bus capable of delivering ``8 A`` at ``28.8 V`` maximum, ``nwdaq-pbus`` power resource bus, card detect input/output and a chassis ground connection. |
 
 
 The following subsections briefly describe all available power and data buses.
@@ -85,6 +85,11 @@ the backplane connector and wiring and maintains availability of the bus power i
 same applies to sourcing units which are REQUIRED to source power in a CC/CV manner, limiting the current to ``4 A``
 per ``VBUS_LP``. This protects the unit itself from possible bus shorts.
 
+All units, sinking or sourcing, MUST filter each ``VBUS_LP`` bus they use, to limit the noise of their switching
+regulators conducted onto the bus and the noise entering the unit from the bus. The required attenuation and
+the maximum permissible noise level on the bus are TBD. A recommended filter design is described in the
+[power bus filtering](../application/power-bus-filtering.md) section.
+
 ![Graphical representation of power availability levels for ``VBUS_LP`` and ``VBUS_HP``](../assets/figures/power-availability.svg)
 
 > [!note]
@@ -98,11 +103,26 @@ per ``VBUS_LP``. This protects the unit itself from possible bus shorts.
 ``VBUS_HP`` bus provides the same functionality as ``VBUS_LP``, with higher voltage levels. The nominal ``VBUS_HP``
 voltage is ``26.4 V``, power availability levels remain the same. The bus voltage is usually referred to as ``28 V``
 despite not being strictly true. Maximum current per unit is ``4 A`` for standard units, yielding ``105 W`` of
-available power. When appropriate measures are taken on the unit, the maximum current per unit can be ``10 A``
-(``264 W`` of power), if the backplane allows that.
+available power. When appropriate measures are taken on the unit, the maximum current per unit can be ``8 A``
+(``211 W`` of power), if the backplane allows that.
 
 The total current permissible to be carried over the backplane is ``40 A`` and is limited by the
 backplane design and thermal management. Refer to the backplane datasheet for the exact figure.
+
+A plug-in unit MUST limit its ``VBUS_HP`` current inherently, by a fuse or a non-adjustable, non-self-resetting
+electromechanical device, or by a regulating network which keeps the limit also in a single fault condition.
+Equipment using the ``VBUS_HP`` bus MUST reduce the risk of fire by means other than limiting the energy, e.g. by
+a fire enclosure as specified in IEC 61010-1.
+
+> [!note]
+> IEC 61010-1 (clause 9.4) defines a limited-energy circuit. For a DC voltage between ``20 V`` and ``30 V``, the
+> maximum available current is limited to ``8 A``, or an overcurrent protection device breaks the current of
+> ``200/U`` A (``6.7 A`` at the ``29.7 V`` overvoltage threshold) within ``120 s``.
+>
+> The ``8 A`` maximum current per unit keeps the ``VBUS_HP`` connection of a single unit within these limits,
+> if the current is limited by one of the means above. The ``VBUS_HP`` bus on the backplane is not
+> a limited-energy circuit, as the available current is the sum of the currents of all power sourcing units, up
+> to the ``40 A`` total. This is why other fire protection means are required.
 
 > [!note]
 > Again, for practical reasons, voltage levels on ``VBUS_HP`` are compatible with 12-cell lead-acid batteries
