@@ -28,6 +28,10 @@ table lists all connections within the particular backplane connector.
 |JM6        |Reserved | |
 |JM7        |High power bus             |Carries signals and buses for high power units. ``VBUS_HP`` high power bus capable of delivering ``8 A`` at ``28.8 V`` maximum, ``nwdaq-pbus`` power resource bus, card detect input/output and a chassis ground connection. |
 
+/// table-caption
+Backplane connectors and their contents
+///
+
 
 The following subsections briefly describe all available power and data buses.
 
@@ -48,6 +52,11 @@ The following subsections briefly describe all available power and data buses.
 
 On the **physical layer** (L1) level, the bus uses ``CAN 2.0b`` signaling as specified in ISO 11898-2.
 Common CAN transceivers can be used to access the ``nwdaq-nbus2`` bus. CAN MAC is not used.
+
+The bus MUST be terminated on both ends of the backplane. The redundant bus on ``JM1`` is terminated
+independently of the main bus. Plug-in units MUST NOT terminate the bus, so that the termination does not depend
+on the slots being populated. The termination MUST be compatible with ISO 11898-2. The RECOMMENDED circuit and
+component values are given in the [nwdaq-nbus2 termination](../application/nbus2-termination.md) section.
 
 Detailed description of the ``nwdaq-nbus2`` protocol on the MAC and higher levels can be found in the
 corresponding section [nbus2 data link layer](../protocols/nbus2-dll.md).
@@ -135,10 +144,39 @@ a fire enclosure as specified in IEC 61010-1.
 
 ## Ethernet data connection over 10Base-T1S
 
+``T1S`` is a ``10Base-T1S`` multidrop Ethernet bus according to IEEE 802.3cg, running at ``10 Mbit/s`` over
+a single differential pair. All plug-in units in the subrack are connected to the same bus segment (a mixing
+segment) as drop nodes. The backplane MUST support at least 8 plug-in units connected to the bus.
+
+Higher level protocols carried over the ``T1S`` bus are described in a dedicated section of the
+[communication protocols](../protocols/index.md) chapter.
+
+
+### Coupling and common mode noise
+
+The bus is AC coupled, isolating transformers are not used. Each plug-in unit connects its PHY to the bus through
+AC coupling capacitors, so that no DC voltage is present on the bus and a unit cannot load it at DC.
+
+As all plug-in units share the common ``GND`` of the backplane (see [grounding concept](grounding.md)), there is
+no significant common mode voltage between the PHYs of different units and galvanic isolation of the bus is not
+needed. Common mode noise on the bus is therefore expected to be low.
+
+
+### Routing and termination
+
+The bus pair MUST be routed as a differential pair with ``100 Ω`` differential impedance on both the backplane
+and the plug-in units. On the backplane, the pair runs through all slots as a single bus without branches. Stubs
+from the bus to the PHY (the connector pins and the plug-in unit traces) MUST be kept as short as possible, the
+stub length on a plug-in unit SHOULD NOT exceed ``10 cm``.
+
+The bus MUST be terminated on both ends of the backplane. Plug-in units are drop nodes and MUST NOT terminate the
+bus, so that the termination does not depend on the slots being populated. The bus end termination on the
+backplane and the bus interface network of the plug-in units MUST be compatible with IEEE 802.3cg. Recommended
+circuits and component values are given in the [10Base-T1S termination](../application/t1s-termination.md)
+section.
 
 
 ## Ethernet data connection over 100Base-T1/1GBase-T1
 
 
 ## Application specific differential lanes
-

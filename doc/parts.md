@@ -18,6 +18,10 @@ Only solder termination is used, press-fit connectors are not.
 |Amphenol FCI |88951-101LF   |Backplane vertical connector, vertical male header, 24 positions, solder termination |
 |Amphenol FCI |10114942-101LF|Backplane right angle connector, right angle male header, 24 positions, solder termination |
 
+/// table-caption
+Backplane connectors
+///
+
 
 ## FAKRA connectors
 
@@ -37,3 +41,7 @@ FAKRA SMB right angle PCB connectors (male, through hole, board standoff, 50 Ω,
 |TE Connectivity  |1-2291392-1   |FAKRA right angle PCB connector, code L, carmine red |
 |TE Connectivity  |1-2291392-2   |FAKRA right angle PCB connector, code M, pastel orange |
 |TE Connectivity  |2-2291392-0   |FAKRA right angle PCB connector, code Z, water blue |
+
+/// table-caption
+FAKRA connectors, TE Connectivity 2291392 series
+///

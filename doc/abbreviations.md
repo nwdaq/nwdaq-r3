@@ -6,6 +6,7 @@
 |ACK               |Acknowledge (CAN acknowledge bit)                                       |
 |ADC               |Analog-to-digital converter                                             |
 |BCP               |Best Current Practice (IETF document series)                            |
+|BIN               |Bus interface network (10Base-T1S)                                      |
 |BNC               |Bayonet Neill-Concelman (coaxial connector)                             |
 |CAN               |Controller Area Network                                                 |
 |CC/CV             |Constant current/constant voltage (power regulation mode)               |
@@ -15,6 +16,7 @@
 |DC                |Direct current                                                          |
 |DCR               |DC resistance                                                           |
 |DIN               |Deutsches Institut für Normung (German standards body)                  |
+|EMC               |Electromagnetic compatibility                                           |
 |ESD               |Electrostatic discharge                                                 |
 |ESR               |Equivalent series resistance                                            |
 |FAKRA             |Fachkreis Automobil (automotive coaxial connector standard)             |
@@ -24,6 +26,7 @@
 |HP                |Horizontal pitch, ``5.08 mm`` (IEC 60297-3 width unit)                  |
 |ID                |Identification                                                          |
 |IEC               |International Electrotechnical Commission                               |
+|IEEE              |Institute of Electrical and Electronics Engineers                       |
 |ISM               |Industrial, scientific and medical (radio bands)                        |
 |ISO               |International Organization for Standardization                          |
 |JM0 to JM7        |Backplane connector slots 0 to 7                                        |
@@ -48,6 +51,7 @@
 |PCB               |Printed circuit board                                                   |
 |PCIe              |Peripheral Component Interconnect Express                               |
 |``PE``            |Protective earth                                                        |
+|PHY               |Physical layer transceiver                                              |
 |PPTC              |Polymeric positive temperature coefficient device (resettable fuse)     |
 |RAL               |RAL color standard                                                      |
 |RF                |Radio frequency                                                         |
@@ -68,3 +72,7 @@
 |``VBUS_LP``       |Low power bus                                                           |
 |VHF               |Very high frequency, 30 MHz to 300 MHz                                  |
 |WIP               |Work in progress                                                        |
+
+/// table-caption
+Abbreviations
+///

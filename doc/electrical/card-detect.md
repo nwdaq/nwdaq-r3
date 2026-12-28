@@ -32,6 +32,10 @@ power values for ``VBUS_HP`` are approximate, calculated at the ``26.4 V`` nomin
 |``47 kΩ``     |``1 A``                                                |``2 A`` (``50 W``)                                 |
 |``100 kΩ``    |``0.5 A``                                              |``1 A`` (``25 W``)                                 |
 
+/// table-caption
+Card detect resistor values and slot current limits
+///
+
 The backplane MUST NOT connect any other component to the ``CD`` pins and MUST NOT drive them.
 
 The ``JM0`` limit applies equally to the main ``VBUS_LP`` bus on the ``JM0`` connector and to the redundant
@@ -76,6 +80,10 @@ are the geometric means of the adjacent table values.
 |``32.2 kΩ`` to ``68.6 kΩ``        |``47 kΩ``                                     |
 |``68.6 kΩ`` to ``148 kΩ``         |``100 kΩ``                                    |
 |above ``148 kΩ``                  |Not inserted                                  |
+
+/// table-caption
+Card detect resistor value decision thresholds
+///
 
 A plug-in unit MUST consider itself inserted only when the calculated value is within the ``6.86 kΩ`` to
 ``148 kΩ`` range. In the fault case, it MUST NOT sink from or source into the corresponding bus more than the

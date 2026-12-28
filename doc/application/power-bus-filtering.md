@@ -44,6 +44,10 @@ The following dimensioning is RECOMMENDED, according to the maximum current of t
 |up to ``2 A``                       |``4.7 µH``, saturation current ``3 A`` or more, DCR ``40 mΩ`` or less |``22 µF``    |``47 µF``, ``0.39 Ω``   |``1 µF``|
 |up to ``4 A``                       |``2.2 µH``, saturation current ``5 A`` or more, DCR ``15 mΩ`` or less |``47 µF``    |``100 µF``, ``0.2 Ω``   |``1 µF``|
 
+/// table-caption
+Recommended filter dimensioning per ``VBUS_LP`` bus
+///
+
 Both variants have a corner frequency of about ``16 kHz``, well below the switching frequencies. The theoretical
 attenuation is about ``50 dB`` at ``300 kHz`` and ``70 dB`` at ``1 MHz``. In practice, it is limited to lower values
 by the parasitic properties of the components and the layout.

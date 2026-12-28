@@ -22,11 +22,11 @@ in the subrack assembly. The table below lists some common combinations and rail
 |10         |41              |208.28                |Size for 10" racks   |
 |21         |85              |431.80                |Size for 19" racks   |
 
+/// table-caption
+Common module combinations and horizontal rail lengths
+///
+
 
 Side view of the subrack with the corresponding dimensions is pictured below.
 
 ![Side panel with horizontal rails attached, side view](../assets/figures/side-view.svg)
-
-
-
-

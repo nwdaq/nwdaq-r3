@@ -35,6 +35,8 @@ nav = [
 	{ "Application information" = [
 		"application/index.md",
 		"application/front-panel-connectors.md",
+		"application/nbus2-termination.md",
+		"application/t1s-termination.md",
 		"application/power-bus-filtering.md",
 	] },
 	{ "Parts cross reference" = "parts.md" },
@@ -55,6 +57,10 @@ nwdaq_series_color = "#729fcf"
 [project.markdown_extensions.pymdownx.superfences]
 [project.markdown_extensions.gfm_admonition]
 [project.markdown_extensions.tables]
+# Captions are not numbered on the site: each page is built separately, so the
+# numbers would restart on every page instead of following the PDF.
+[project.markdown_extensions.pymdownx.blocks.caption]
+auto = false
 
 [project.theme]
 variant = "classic"

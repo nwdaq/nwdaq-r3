@@ -47,6 +47,13 @@
 	--md-code-font: "Maple Mono";
 }
 
+/* The theme scales the root font size up with the viewport width (125 % up to
+   150 %), which makes the wide monospace font oversized on desktop monitors.
+   Keep it fixed and smaller instead; the layout is in rem and scales with it. */
+html {
+	font-size: 110%;
+}
+
 body {
 	font-family: "Maple Mono", monospace;
 	font-weight: 300;

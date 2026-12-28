@@ -1,5 +1,11 @@
 # Electrical design
 
+This chapter specifies the electrical interface between plug-in units and the backplane. The backplane connections
+section describes the power and data buses available on the backplane, followed by the backplane connector pinouts.
+The hot-plug requirements define how plug-in units are inserted into and removed from a powered subrack, the card
+insertion detection section defines how a plug-in unit detects its insertion and the current limit of its slot,
+and the grounding concept defines the handling of the signal ground, chassis ground and protective earth.
+
 
 ## Overall concept
 
@@ -7,11 +13,21 @@ Plug-in units are interconnected with a backplane mounted on the rear horizontal
 Power to the backplane is provided using bidirectional/source units from their respective front panels.
 Data communication and any field connections are only done on plug-in unit front panels.
 
+The backplane distributes power over two kinds of buses. The ``5 V`` ``VBUS_LP`` low power bus is redundant, with
+a main and an independent second bus, and supplies the majority of units. The ``VBUS_HP`` high power bus with
+a nominal voltage of ``26.4 V`` serves units with a higher power demand and allows connecting power sources and
+batteries to the subrack. Both buses signal the currently available amount of power by their voltage, allowing
+the units to adjust their consumption.
 
-> [!note]
-> Describe requirements and missing parts of the specification for:
-> - power filtering
-> - maximum power levels
-> - hot-plug/unplug management
+Data communication is split into slow and fast interfaces. The ``nwdaq-nbus2`` bus is a slow, very low power bus
+used for control, configuration and low rate data. It is redundant, with an independent second bus. Faster
+communication is provided by the ``10Base-T1S`` multidrop Ethernet bus and by ``100Base-T1/1GBase-T1``
+point-to-point Ethernet links.
 
+The backplane connectors are split by their function. Only the ``JM0`` connector with the basic power and data
+buses is needed, therefore a very basic unit uses ``JM0`` and the ``nwdaq-nbus2`` bus only, requiring just a low
+power supply and a common CAN transceiver. A complex unit uses additional connectors for redundancy, high power
+and fast communication. Units with different complexity share the same subrack and backplane.
 
+Custom interconnects are possible on the ``JM2`` connector, which carries application-specific differential lanes
+routed by the backplane design.

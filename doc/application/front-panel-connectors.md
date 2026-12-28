@@ -36,6 +36,10 @@ directly and extending the power bus beyond a single subrack. Such a connection 
 |``nwdaq-pbus`` |Power resource communication bus       |
 |``PE``         |Protective earth                       |
 
+/// table-caption
+Low voltage DC power connection pins
+///
+
 The exact pin assignment for each connector type is TBD.
 
 The following connectors are defined:
@@ -44,6 +48,10 @@ The following connectors are defined:
 |-------------------------------------------------|-------------------------------------------------------------------------|
 |Permanent installation by trained personnel      |Pluggable terminal block, keyed, with locking (screw flange)             |
 |Use by untrained personnel                       |M12 A-coded 4 pin, M12 T-coded 4 pin or LEMO 1B 4 pin                    |
+
+/// table-caption
+Low voltage DC power connectors
+///
 
 
 ### Mains AC power
@@ -57,6 +65,10 @@ The following connectors are defined:
 |-------------------------------------------------|-------------------------------------------------------------------------|
 |Permanent installation by trained personnel      |Pluggable terminal block, keyed, with locking (screw flange)             |
 |Use by untrained personnel                       |M12 S-coded                                                              |
+
+/// table-caption
+Mains AC power connectors
+///
 
 
 ### USB-C
@@ -121,6 +133,10 @@ The following codes MUST be used:
 |Coaxial measurement input (see below)                  |M    |![FAKRA code M](../assets/figures/fakra-m.svg)|pastel orange |2003     |
 |Unknown use or frequency, video (see below)            |Z    |![FAKRA code Z](../assets/figures/fakra-z.svg)|water blue    |5021     |
 
+/// table-caption
+FAKRA SMB code assignment
+///
+
 All antenna ports of a single radio (e.g. diversity or MIMO antennas) use the same code. A port shared by several
 radios (e.g. a combined wireless LAN and personal area network radio) uses the code of the wireless LAN radio.
 A radio for a service not listed in the table MAY use any other code, except code ``Z``.
@@ -172,6 +188,10 @@ The following connectors are defined:
 |------------------------------|--------------------------|
 |Hirose HR30, 6 pin            |male                      |
 |LEMO 0B, 7 pin                |female                    |
+
+/// table-caption
+Diagnostic connectors
+///
 
 The pin assignment, the serial console signal levels and the maximum current of the power input are TBD.
 

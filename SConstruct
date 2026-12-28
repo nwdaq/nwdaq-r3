@@ -227,10 +227,26 @@ def rebase_links(text, page_path):
 	return _LINK.sub(fix, text)
 
 
+# A pipe table followed by a pymdownx.blocks.caption table caption block, as the
+# site renders it ("/// table-caption").
+_TABLE_CAPTION = re.compile(
+	r"((?:^\|[^\n]*\n)+)\n*^/// table-caption *\n(.*?)\n^/// *$",
+	re.MULTILINE | re.DOTALL)
+
+
+def table_captions(text):
+	"""Convert table caption blocks to pandoc fenced divs, which pandoc's gfm
+	reader understands (it has no table captions). print.css numbers them."""
+	return _TABLE_CAPTION.sub(
+		lambda m: ":::: table-figure\n%s\n::: table-caption\n%s\n:::\n::::\n"
+			% (m.group(1), m.group(2).strip()),
+		text)
+
+
 def read_page(path):
 	"""Read a nav page and expand its Zensical macros, as the site build would."""
 	text = open(os.path.join(docdir, path), encoding="utf-8").read()
-	return rebase_links(expand_macros(text, page_path=path), path)
+	return table_captions(rebase_links(expand_macros(text, page_path=path), path))
 
 
 def nav_body(nav, depth=1):
@@ -327,7 +343,7 @@ env.Alias("doc-html", html)
 def build_pdf(target, source, env):
 	"""Render the nav pages into a single PDF via pandoc + WeasyPrint.
 
-	The page furniture -- the nwDAQ brand mark, the coloured product-series bar and
+	The page furniture -- the site name brand mark, the coloured product-series bar and
 	the version/build footer -- is injected as position:fixed elements before the
 	body, so WeasyPrint repeats it on every page; print.css places it. The series
 	label and colour come from [project.extra] in zensical.toml."""
@@ -344,7 +360,7 @@ def build_pdf(target, source, env):
 	if os.path.isfile(front_path):
 		markdown = expand_macros(open(front_path, encoding="utf-8").read(), page_path=FRONT_PAGE)
 		fragment = subprocess.run(
-			["pandoc", "--from=gfm+fenced_divs", "--to=html", "--embed-resources", "--resource-path", docdir],
+			["pandoc", "--from=gfm+fenced_divs+implicit_figures", "--to=html", "--embed-resources", "--resource-path", docdir],
 			input=markdown, capture_output=True, text=True, cwd=docdir).stdout
 		# A full-width series bar under the document title: the same coloured band
 		# as the running header, but larger, placed right after the first heading.
@@ -357,7 +373,7 @@ def build_pdf(target, source, env):
 		# pseudo-element would attach to the section's last fragment instead.)
 		cover = '<section class="pdf-front"><div class="pdf-doodle"><div></div></div>%s</section>\n' % fragment
 
-	# Page furniture (repeated on every page by print.css): the nwDAQ brand mark
+	# Page furniture (repeated on every page by print.css): the site name brand mark
 	# and the coloured series bar at the top, and the version/build stamp at the
 	# bottom-left. The current section name (top-right) is filled per page from a
 	# CSS string, so it lives in print.css, not here. Then the front matter and an
@@ -371,10 +387,10 @@ def build_pdf(target, source, env):
 		% (html_escape(series_color, quote=True), html_escape(series_color_dark, quote=True))
 	)
 	header.write(
-		'<div class="pdf-brand">nwDAQ</div>\n'
+		'<div class="pdf-brand">%s</div>\n'
 		'<div class="pdf-series-bar" style="background:%s">%s</div>\n'
 		'<div class="pdf-running-footer">Version %s<br/>Built %s</div>\n'
-		% (html_escape(series_color, quote=True), html_escape(series), version, built)
+		% (html_escape(site_name), html_escape(series_color, quote=True), html_escape(series), version, built)
 	)
 	header.write(cover)
 	header.write('<h1 class="toc-heading">Contents</h1>\n')
@@ -388,7 +404,7 @@ def build_pdf(target, source, env):
 
 	command = [
 		"pandoc",
-		"--from=gfm+fenced_divs",
+		"--from=gfm+fenced_divs+implicit_figures",
 		"--standalone",
 		"--embed-resources",
 		"--pdf-engine=weasyprint",

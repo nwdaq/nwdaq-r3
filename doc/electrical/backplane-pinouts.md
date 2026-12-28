@@ -40,6 +40,10 @@ is optimized to allow using PCBs made with simple processes, 2- or 4-layer.
 |NBUS_N     |First ``nwdaq-nbus2`` bus, negative |
 |Reserved   |Reserved pins for debug, ID LED, etc. |
 
+/// table-caption
+``JM0`` backplane connector signals
+///
+
 
 ## JM1
 
@@ -68,6 +72,10 @@ For units with higher data transfer requirements, ``100Base-T1/1GBase-T1`` inter
 |NBUS_N     |Redundant ``nwdaq-nbus2`` bus, negative |
 |Reserved   |Reserved pins for USB, etc. |
 
+/// table-caption
+``JM1`` backplane connector signals
+///
+
 
 ## JM2
 
@@ -89,6 +97,10 @@ signaling are:
 |GND        |Ground connection. |
 |Lx_P       |Lane x, positive   |
 |Lx_N       |Lane x, negative   |
+
+/// table-caption
+``JM2`` backplane connector signals
+///
 
 
 ## JM7
@@ -121,4 +133,6 @@ and a ``nwdaq-pbus`` single-wire bus to communicate all power sources/sinks on t
 |GND        |Plug-in unit main ground connection. |
 |VBUS_HP    |High-power bus connection |
 
-
+/// table-caption
+``JM7`` backplane connector signals
+///

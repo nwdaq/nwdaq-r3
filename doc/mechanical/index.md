@@ -1,10 +1,7 @@
 # Mechanical design
 
-> [!note]
-> Mechanical design general description is WIP.
-
-
-
-
-
-
+The mechanical design is based on 3U high subracks according to IEC 60297-3, built from commercially available side
+panels, horizontal rails and PCB holders. Plug-in units are a whole number of modules wide, each module being
+``4 HP`` (``20.32 mm``), and are fastened to the front horizontal rails by their front panels. Their backplane
+connectors mate with a backplane mounted on the rear horizontal rails. The following sections specify the horizontal
+rail positions and side panel dimensions, the plug-in unit front panels and the plug-in unit PCB dimensions.

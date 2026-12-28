@@ -84,7 +84,7 @@
  * build step; the series bar's colour and label come from zensical.toml.
  */
 
-/* nwDAQ brand mark, top-left, above the series bar. Same thin grey sans as the
+/* Brand mark (the site name), top-left, above the series bar. Same thin grey sans as the
    document title. Positioned into the top margin, aligned with the content left
    edge (left: 0 = inside the side margin). */
 .pdf-brand {
@@ -249,25 +249,16 @@ h1 {
 }
 
 body {
-	font-size: 10.5pt;
+	font-size: 9pt;
 	line-height: 1.5;
 	color: #222;
 	/* Maple Mono Light, as on the site (extra.css). */
 	font-weight: 300;
 }
 
-/* Each top-level document (a numbered section) and each second-level section
-   starts on a fresh page. */
-h1,
-h2 {
+/* Each top-level document (a numbered section) starts on a fresh page. */
+h1 {
 	break-before: page;
-}
-
-/* ...except a subsection heading that directly follows its chapter heading (a
-   section whose landing page opens with an H2, no intervening content): keep it
-   on the chapter's page rather than leaving the H1 stranded above a blank break. */
-h1 + h2 {
-	break-before: avoid;
 }
 
 /* The document title and the table of contents stay on the opening pages. */
@@ -303,12 +294,71 @@ pre, blockquote, figure {
 	break-inside: avoid;
 }
 
+/* Figures (pandoc makes one of every standalone image, its alt text being the
+   caption) are centered and their captions numbered through the document. The
+   front matter image is not a numbered figure. */
+figure {
+	margin: 2.5em 0;
+	text-align: center;
+	counter-increment: figure;
+}
+
+figure > img,
+figure > svg {
+	display: block;
+	margin: 0 auto;
+}
+
+figcaption {
+	margin-top: 0.6em;
+	font-size: 0.9em;
+	color: #444;
+}
+
+figcaption::before {
+	content: "Figure " counter(figure) ": ";
+	font-weight: 400;
+}
+
+section.pdf-front figure {
+	counter-increment: none;
+}
+
+section.pdf-front figcaption {
+	display: none;
+}
+
+/* Captioned tables (a table-caption block in the source, converted to these divs
+   by the PDF build) are numbered the same way, with the caption below the table
+   and kept on the same page as its last rows. */
+div.table-figure {
+	margin: 1.5em 0;
+	counter-increment: table;
+}
+
+div.table-caption {
+	margin-top: 0.6em;
+	text-align: center;
+	font-size: 0.9em;
+	color: #444;
+	break-before: avoid;
+}
+
+div.table-caption p {
+	margin: 0;
+}
+
+div.table-caption p::before {
+	content: "Table " counter(table) ": ";
+	font-weight: 400;
+}
+
 pre {
 	background: #f4f4f4;
 	border: 1px solid #ddd;
 	border-radius: 3px;
 	padding: 0.6em 0.8em;
-	font-size: 8.5pt;
+	font-size: 7.5pt;
 	white-space: pre-wrap;
 	word-wrap: break-word;
 }
