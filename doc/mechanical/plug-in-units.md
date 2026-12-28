@@ -1,14 +1,14 @@
 # Plug-in unit PCB dimensions
 
-A single plug-in unit comprises of at least these components:
+A single plug-in unit comprises at least these components:
 
 - front panel with the specified design
-- front panel bracket/holder to assist with pullting the unit out of the subrack
+- front panel bracket/holder to assist with pulling the unit out of the subrack
 - two PCB holders
 - one or more backplane connectors on the back
 - PCB
 
-For more elaborate designs there may be more components in a single unit, eg. multiple PCB holders when more than one
+For more elaborate designs there may be more components in a single unit, e.g. multiple PCB holders when more than one
 PCB is used, helper connectors, PCB cover, etc.
 
 The basic dimensions of a plug-in unit are depicted below:
@@ -18,7 +18,7 @@ The basic dimensions of a plug-in unit are depicted below:
 
 ## PCB dimensions
 
-The PCB SHOULD have rectangular shape, MUST be ``100 mm`` wide and SHOULD be ``73 mm`` long.
+The PCB SHOULD have a rectangular shape, MUST be ``100 mm`` wide and SHOULD be ``73 mm`` long.
 PCB to front panel gap SHOULD be ``2.54 mm`` and PCB to backplane distance SHOULD be ``12.5 mm``.
 This distance is optimized for *TE Metral* connectors.
 
@@ -27,7 +27,7 @@ This distance is optimized for *TE Metral* connectors.
 > gap and leaving some headroom of ``0.2 mm`` for PCB and front panel tolerances. The complete PCB length will
 > be ``75.34 mm`` in this case (``75.0 mm`` being more common).
 >
-> This helps to accomodate PCB connectors which are mounted too close to the front panel.
+> This helps to accommodate PCB connectors which are mounted too close to the front panel.
 
 > [!warning]
 > Observe isolation clearance between the PCB and the front panel.
@@ -35,8 +35,8 @@ This distance is optimized for *TE Metral* connectors.
 
 ## PCB clearances
 
-On both sides of the PCB, there is a space reserved for card guide grooves, which MOST NOT contain any
-components on front and back PCB sides. The reserved space MUST be at least ``3 mm`` wide and it is recommended
+On both sides of the PCB, there is a space reserved for card guide grooves, which MUST NOT contain any
+components on front and back PCB sides. The reserved space MUST be at least ``3 mm`` wide and it is RECOMMENDED
 to place a mask-free exposed copper pour at least on the outer ``2 mm`` of the PCB. If an exposed copper pour
 is used, it MUST be connected to the chassis ground (``CH`` pin on the ``JM0`` and ``JM7`` backplane connector).
 
@@ -44,7 +44,7 @@ is used, it MUST be connected to the chassis ground (``CH`` pin on the ``JM0`` a
 ## PCB mounting holes
 
 There are two mounting holes on the PCB which are used to fasten front panel angle brackets. These holes MUST
-have a diameter of ``2.7 mm`` to accomodate ``M2.5`` bolts. Holes are positioned ``6.11 mm`` from the front panel
+have a diameter of ``2.7 mm`` to accommodate ``M2.5`` bolts. Holes are positioned ``6.11 mm`` from the front panel
 and are spaced ``88.90 mm`` apart, centered on the PCB. Refer to the figure above for hole positions.
 
 

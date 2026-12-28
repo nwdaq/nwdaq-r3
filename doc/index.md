@@ -14,7 +14,7 @@ rail positions, subrack sizes and depths, backplane mounting, front panels and b
 themselves, and backplane connector layouts.
 
 The [electrical design](electrical/index.md) section provides details on the signals on the backplane,
-including power rail types, power classes, and redundant communication buses for both low-power, slow and high-speed
+including power rail types, power classes, and redundant communication buses for both slow, low-power and high-speed
 data transfer.
 
 To ensure software compatibility, the [communication protocols](protocols/index.md) section outlines the protocols used on

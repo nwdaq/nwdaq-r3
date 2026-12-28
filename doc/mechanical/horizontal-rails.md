@@ -2,7 +2,7 @@
 
 The *platform* uses only 3U high subracks. Height of the subrack assembly is ``132.35 mm``.
 
-Width of the subrack is variable. The following rules must be respected:
+Width of the subrack is variable. The following rules MUST be respected:
 
 - one horizontal pitch unit ``HP`` is ``5.08 mm`` wide
 - unit width is exactly ``4 HP``, yielding ``20.32 mm``. We call it a *module*.
@@ -15,7 +15,7 @@ Width of the subrack is variable. The following rules must be respected:
 
 
 The resulting horizontal rail length is ``(n * 20.32 + 5.08) mm``, ``n`` being the count of modules
-in the subrack assembly. Table below lists some common combinations and rail lengths.
+in the subrack assembly. The table below lists some common combinations and rail lengths.
 
 |Modules    |Width in HP     |Rail length in mm     |Comment              |
 |-----------|----------------|----------------------|---------------------|

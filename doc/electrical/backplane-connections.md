@@ -1,9 +1,9 @@
 # Backplane connections
 
 The backplane provides redundant low power rails, a high power rail, redundant ``nwdaq-nbus2`` communication
-buses, ``nwdaq-pbus`` power resource communication bus, ``10Base-T1S`` multidrop ethernet bus and
+buses, ``nwdaq-pbus`` power resource communication bus, ``10Base-T1S`` multidrop Ethernet bus and
 ``100Base-T1/1GBase-T1`` point-to-point links. With the exception of the last one, all interconnections are using
-the bus topology. Point-to-point ethernet links use the star topology, more on that in the corresponding section.
+the bus topology. Point-to-point Ethernet links use the star topology, more on that in the corresponding section.
 There are no external connections going to the backplane except connections allowing backplane stacking.
 
 As a result, ``nwdaq-r3`` platform backplane can be fully passive for its essential purpose.
@@ -19,8 +19,8 @@ table lists all connections within the particular backplane connector.
 
 |Connector  |Name                       |Description |
 |-----------|---------------------------|---------------------------|
-|JM0        |Basic power and data       |Contains the required minimum for a unit. It carries ``VBUS_LP`` low power bus, ``nwdaq-nbus2`` communication bus, ``10Base-T1S`` ethernet bus, card detect input/output, chassis ground connection. |
-|JM1        |Redundant power and data   |This is a redundancy and data speed extension. It carries an independent ``VBUS_LP2`` low power bus, an independent redundant ``nwdaq-nbus2`` communication bus and a 100Base-T1/1GBase-T1 point-to-point ethernet link (the actual connected target depends on the backplane design). |
+|JM0        |Basic power and data       |Contains the required minimum for a unit. It carries ``VBUS_LP`` low power bus, ``nwdaq-nbus2`` communication bus, ``10Base-T1S`` Ethernet bus, card detect input/output, chassis ground connection. |
+|JM1        |Redundant power and data   |This is a redundancy and data speed extension. It carries an independent ``VBUS_LP2`` low power bus, an independent redundant ``nwdaq-nbus2`` communication bus and a 100Base-T1/1GBase-T1 point-to-point Ethernet link (the actual connected target depends on the backplane design). |
 |JM2        |App specific, star         |Application-specific fanout of 10 differential lanes, connections to other units are dictated by the backplane design. See JM2 addendums for commonly used connections. |
 |JM3        |Reserved | |
 |JM4        |Reserved | |
@@ -39,22 +39,22 @@ The following subsections briefly describe all available power and data buses.
 ``nwdaq-nbus2`` is designed with the following constraints and requirements in mind:
 
 - very low power during the idle state with commonly available CAN bus transceivers
-- moderate speeds achievable (1-4 mbit/s on the backplane, 250 kbit/s nominally over long runs)
+- moderate speeds achievable (1-4 Mbit/s on the backplane, 250 kbit/s nominally over long runs)
 - request/response (unicast) or multicast
 - wired-OR operation to avoid power peaks during collisions
 - packet-switched
 - native encryption using pre-shared keys providing basic security on the data link layer
 - packet size up to 1024 B (this limit is TBD)
 
-On the **physical layer** (L1) level, the bus uses ``CAN 2.0b`` signalling as specified in ISO 11898-2.
+On the **physical layer** (L1) level, the bus uses ``CAN 2.0b`` signaling as specified in ISO 11898-2.
 Common CAN transceivers can be used to access the ``nwdaq-nbus2`` bus. CAN MAC is not used.
 
 Detailed description of the ``nwdaq-nbus2`` protocol on the MAC and higher levels can be found in the
 corresponding section [nbus2 data link layer](../protocols/nbus2-dll.md).
 
 > [!note]
-> There is also a legacy possibility of tunneling ``nqdaq-nbus2`` over a real ``CAN 2.0b`` bus.
-> This concept is not part of this specification as it is no longer recommended nor used.
+> There is also a legacy possibility of tunneling ``nwdaq-nbus2`` over a real ``CAN 2.0b`` bus.
+> This concept is not part of this specification as it is no longer recommended or used.
 > ``CAN 2.0b`` has a maximum bus length limit for the specified bitrate (ACK bit) and also a
 > bitrate limit. Newer CAN bus versions have in-force patents as of 2025.
 
@@ -64,38 +64,38 @@ corresponding section [nbus2 data link layer](../protocols/nbus2-dll.md).
 ``VBUS_LP`` buses carry ``5 V`` power to plug-in units, ``4 A`` maximum per unit. The total aggregated backplane
 current is limited to ``8 A``. The bus uses its voltage to communicate the currently available amount of power
 in total. It is called ``power-availability``, where ``pa--`` state means the shortage is
-long lasting, all backup resources are deprived and power failure is imminent, ``pa-`` is the common state when eg.
+long lasting, all backup resources are depleted and power failure is imminent, ``pa-`` is the common state when e.g.
 running on batteries, ``pa0`` means the energy sinking/sourcing is in balance, ``pa+`` means there is a surplus of
-energy available (eg. to charge backup batteries) but the amount of energy is limited, ``pa++`` means there is a
+energy available (e.g. to charge backup batteries) but the amount of energy is limited, ``pa++`` means there is a
 power source with virtually infinite capacity (an AC connection for example).
 
 ``pa0`` is always at the nominal bus voltage level, ``5 V`` for ``VBUS_LP``. ``pa-`` and ``pa--`` are 5% and 10% less
-tha nominal, respectively. ``pa+`` and ``pa++`` are 5% and 10% more than nominal. There is a +-2.5% tolerance on the
+than nominal, respectively. ``pa+`` and ``pa++`` are 5% and 10% more than nominal. There is a +-2.5% tolerance on the
 voltage levels, that is, ``pa-`` being -7.5% to -2.5% lower than the nominal voltage, for example.
 
-Voltage levels lower than 12.5% less than the nominal voltage are considered bus undervoltage and must trigger
-plug-in units ``UVLO`` protection disconnecting the units from the bus.
+Voltage levels lower than 12.5% less than the nominal voltage are considered bus undervoltage and MUST trigger
+plug-in units' ``UVLO`` protection disconnecting the units from the bus.
 
-Voltage levels higher than nominal + 12.5% are considered overvoltage and all units must deal with it individually by
+Voltage levels higher than nominal + 12.5% are considered overvoltage and all units MUST deal with it individually by
 cutting the bus off (an ``OVP`` protection).
 
-Additionally, all sinking units must limit their current sink to the value specified in the corresponding unit
+Additionally, all sinking units MUST limit their current sink to the value specified in the corresponding unit
 datasheet, no more than ``4 A``, which is the maximum current possible for the ``VBUS_LP`` bus. This limit protects
 the backplane connector and wiring and maintains availability of the bus power in case of a misbehaving unit. The
-same applies to sourcing units which are required to source power in a CC/CV manner, limiting the current to ``4 A``
+same applies to sourcing units which are REQUIRED to source power in a CC/CV manner, limiting the current to ``4 A``
 per ``VBUS_LP``. This protects the unit itself from possible bus shorts.
 
 ![Graphical representation of power availability levels for ``VBUS_LP`` and ``VBUS_HP``](../assets/figures/power-availability.svg)
 
 > [!note]
 > For practical reasons, ``VBUS_LP`` voltage levels are compatible with USB 2.0 and USB 3.0 voltages and it can
-> be interfaced with them using minimum amount of components. The power availability feature together
-> with the sinking/sourcing regulation on individual units help sink the power without overloading the USB port.
+> be interfaced with them using a minimum amount of components. The power availability feature together
+> with the sinking/sourcing regulation on individual units helps sink the power without overloading the USB port.
 
 
 ## High power bus ``VBUS_HP``
 
-``VBUS_HP`` bus provide the same functionality as ``VBUS_LP``, with higher voltage levels. The nominal ``VBUS_HP``
+``VBUS_HP`` bus provides the same functionality as ``VBUS_LP``, with higher voltage levels. The nominal ``VBUS_HP``
 voltage is ``26.4 V``, power availability levels remain the same. The bus voltage is usually referred to as ``28 V``
 despite not being strictly true. Maximum current per unit is ``4 A`` for standard units, yielding ``105 W`` of
 available power. When appropriate measures are taken on the unit, the maximum current per unit can be ``10 A``
@@ -110,8 +110,8 @@ backplane design and thermal management. Refer to the backplane datasheet for th
 > such battery packs can be connected to the ``VBUS_HP`` bus directly without any further regulation.
 
 > [!caution]
-> ``VBUS_HP`` carries high currents and current limiting and inrush current limiting is mandatory.
-> See the corresponding section on handling hotplug events.
+> ``VBUS_HP`` carries high currents and current limiting and inrush current limiting are REQUIRED.
+> See the corresponding section on handling hot-plug events.
 
 ## Ethernet data connection over 10Base-T1S
 
