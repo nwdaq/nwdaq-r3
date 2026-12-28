@@ -6,10 +6,9 @@
  * version. This file only adds what print needs: page geometry, page numbers,
  * page breaks and a few block styles that have no HTML-site equivalent.
  *
- * Unlike the plumcore template this file is derived from, there is no logo or
- * footer image: the running header carries the project name only and the page
- * furniture is drawn with CSS rules alone, so the template drops into a project
- * that has no branding assets.
+ * Unlike the plumcore template this file is derived from, there is no logo: the
+ * running header carries the project name only and the page furniture is drawn
+ * with CSS rules alone. The only image is the doodle band on the title page.
  */
 
 @page {
@@ -219,10 +218,10 @@ section.pdf-front::before {
 	content: "";
 	position: absolute;
 	z-index: 1;
-	top: -31mm;
-	left: -26mm;
-	right: -26mm;
-	height: 41mm;
+	top: -25mm;
+	left: -25mm;
+	right: -25mm;
+	height: 15mm;
 	background: #fff;
 }
 
