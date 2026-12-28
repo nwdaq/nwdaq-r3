@@ -1026,7 +1026,7 @@
 			)
 		)
 	)
-	(gr_text "A3\nReserved"
+	(gr_text "A3\nNRST"
 		(at 228 19.935316 0)
 		(layer "Cmts.User")
 		(uuid "3b427347-9cda-42cd-a5b0-ec865df02ef2")
@@ -1050,7 +1050,7 @@
 			)
 		)
 	)
-	(gr_text "B6\nChassis"
+	(gr_text "B6\nCH"
 		(at 220 44 0)
 		(layer "Cmts.User")
 		(uuid "48d71353-e856-4d91-82e4-591ca4b95f01")
@@ -1110,7 +1110,7 @@
 			)
 		)
 	)
-	(gr_text "A2\nReserved"
+	(gr_text "A2\nTX_SWO"
 		(at 228 11.935316 0)
 		(layer "Cmts.User")
 		(uuid "81327d18-9eec-4590-a57a-2b7b6431aacd")
@@ -1146,7 +1146,7 @@
 			)
 		)
 	)
-	(gr_text "A6\nChassis"
+	(gr_text "A6\nCH"
 		(at 228 43.935316 0)
 		(layer "Cmts.User")
 		(uuid "96881f21-cdd7-4173-80c1-752e8be1c5b8")
@@ -1158,7 +1158,7 @@
 			)
 		)
 	)
-	(gr_text "B1\nReserved"
+	(gr_text "B1\nSWCLK"
 		(at 220 4 0)
 		(layer "Cmts.User")
 		(uuid "96b0044c-d0c7-481c-9e94-ba9ac1a44399")
@@ -1182,7 +1182,7 @@
 			)
 		)
 	)
-	(gr_text "B3\nReserved"
+	(gr_text "B3\nID"
 		(at 220 20 0)
 		(layer "Cmts.User")
 		(uuid "be1baf11-0638-47b0-9df9-d40d94ae2dcb")
@@ -1194,7 +1194,7 @@
 			)
 		)
 	)
-	(gr_text "B2\nReserved"
+	(gr_text "B2\nRX"
 		(at 220 12 0)
 		(layer "Cmts.User")
 		(uuid "c3b3d756-8e02-4f02-8e9a-86eea24b5a73")
@@ -1230,7 +1230,7 @@
 			)
 		)
 	)
-	(gr_text "A1\nReserved"
+	(gr_text "A1\nSWDIO"
 		(at 228 3.935316 0)
 		(layer "Cmts.User")
 		(uuid "db2782a7-9ec0-4722-9675-4763105f6f2f")
@@ -1319,7 +1319,7 @@
 		(pts
 			(xy 239 2) (xy 235 -5)
 		)
-		(gr_text "Suggested routing (RFU)"
+		(gr_text "Suggested routing (debug & ID)"
 			(at 235 -5 0)
 			(layer "Cmts.User")
 			(uuid "390e17a2-b29b-4054-a319-1fb37c632d1d")
@@ -1336,7 +1336,7 @@
 			(units 0)
 			(units_format 0)
 			(precision 4)
-			(override_value "Suggested routing (RFU)")
+			(override_value "Suggested routing (debug & ID)")
 		)
 		(style
 			(thickness 0.2)

@@ -1554,7 +1554,7 @@
 			)
 		)
 	)
-	(gr_text "B1\nChassis"
+	(gr_text "B1\nCH"
 		(at 220 4 0)
 		(layer "Cmts.User")
 		(uuid "96b0044c-d0c7-481c-9e94-ba9ac1a44399")
@@ -1626,7 +1626,7 @@
 			)
 		)
 	)
-	(gr_text "A1\nChassis"
+	(gr_text "A1\nCH"
 		(at 228 3.935316 0)
 		(layer "Cmts.User")
 		(uuid "db2782a7-9ec0-4722-9675-4763105f6f2f")

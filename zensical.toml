@@ -28,6 +28,7 @@ nav = [
 		"electrical/hotplug.md",
 		"electrical/card-detect.md",
 		"electrical/grounding.md",
+		"electrical/esd-protection.md",
 	] },
 	{ "Communication protocols" = [
 		"protocols/index.md",
@@ -39,6 +40,9 @@ nav = [
 		"application/nbus2-termination.md",
 		"application/t1s-termination.md",
 		"application/power-bus-filtering.md",
+		"application/backplane-esd-protection.md",
+		"application/debug-signals.md",
+		"application/pbus-interface.md",
 	] },
 	{ "Parts cross reference" = "parts.md" },
 	{ "List of abbreviations" = "abbreviations.md" },

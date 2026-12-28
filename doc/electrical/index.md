@@ -4,7 +4,8 @@ This chapter specifies the electrical interface between plug-in units and the ba
 section describes the power and data buses available on the backplane, followed by the backplane connector pinouts.
 The hot-plug requirements define how plug-in units are inserted into and removed from a powered subrack, the card
 insertion detection section defines how a plug-in unit detects its insertion and the current limit of its slot,
-and the grounding concept defines the handling of the signal ground, chassis ground and protective earth.
+the grounding concept defines the handling of the signal ground, chassis ground and protective earth, and the ESD
+protection section defines the required immunity of all connectors.
 
 
 ## Overall concept
@@ -14,8 +15,8 @@ Power to the backplane is provided using bidirectional/source units from their r
 Data communication and any field connections are only done on plug-in unit front panels.
 
 The backplane distributes power over two kinds of buses. The ``5 V`` ``VBUS_LP`` low power bus is redundant, with
-a main and an independent second bus, and supplies the majority of units. The ``VBUS_HP`` high power bus with
-a nominal voltage of ``26.4 V`` serves units with a higher power demand and allows connecting power sources and
+a main and an independent second bus, and supplies the majority of units. The ``28 V`` ``VBUS_HP`` high power bus
+serves units with a higher power demand and allows connecting power sources and
 batteries to the subrack. Both buses signal the currently available amount of power by their voltage, allowing
 the units to adjust their consumption.
 

@@ -57,7 +57,7 @@ to the backplane power rails.
 
 Any unit which **sinks** power MUST use a suitable over-current protection on all power buses it uses. If the maximum
 current draw of the unit is less than ``100 mA`` under all circumstances, it MAY use a polyfuse (PPTC) as
-an over-current protection and a ``5 V`` TVS diode MAY be used as an over-voltage protection.
+an over-current protection.
 If the input capacitance of the unit power bus input is less than ``100 uF``,
 a simple high-side MOSFET with a gate capacitor can be used for inrush current limiting and delayed turn-on.
 If the input capacitance is ``1 uF`` or less, inrush current limiting is not mandatory. This capacitance includes

@@ -34,8 +34,9 @@ units do not terminate the bus.
 ``nwdaq-nbus2`` bus end termination components
 ///
 
-Passive components of ``0603`` size or larger MAY be used. The bus is local to the backplane and the plug-in units,
-without long cables exposed to ESD or injected disturbances. The dissipation of each termination resistor is below
+Passive components of ``0603`` size or larger MAY be used. The bus is local to the backplane and the plug-in units
+and does not leave the subrack, so it does not pick up surges or disturbances injected into long cables. The
+dissipation of each termination resistor is below
 ``20 mW`` in normal operation, so a ``0.1 W`` rating is sufficient.
 
 

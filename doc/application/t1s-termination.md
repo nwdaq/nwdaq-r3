@@ -49,9 +49,9 @@ The components are placed as close to the backplane connector as possible, in th
 ``T1S`` bus termination and bus interface network components
 ///
 
-Passive components of ``0603`` size or larger MAY be used. The bus is local to the backplane and the plug-in units,
-without long cables exposed to ESD or injected disturbances, which the larger sizes and power ratings of
-automotive designs are chosen for. The dissipation of the termination resistors is a few ``mW`` in normal
+Passive components of ``0603`` size or larger MAY be used. The bus is local to the backplane and the plug-in units
+and does not leave the subrack, so it does not pick up surges or disturbances injected into long cables, which the
+larger sizes and power ratings of automotive designs are chosen for. The dissipation of the termination resistors is a few ``mW`` in normal
 operation and the capacitors in series with them block DC, so a ``0.1 W`` rating is sufficient.
 
 The Bourns SRF3216-261Y is a lower cost alternative to the ``240 µH`` common mode choke. It is specified by its

@@ -4,7 +4,12 @@ The backplane provides redundant low power rails, a high power rail, redundant `
 buses, ``nwdaq-pbus`` power resource communication bus, ``10Base-T1S`` multidrop Ethernet bus and
 ``100Base-T1/1000Base-T1`` point-to-point links. With the exception of the last one, all interconnections are using
 the bus topology. Point-to-point Ethernet links use the star topology, more on that in the corresponding section.
-There are no external connections going to the backplane except connections allowing backplane stacking.
+No backplane signal ever leaves the subrack. Connections to other backplanes or to external cabling are only made
+through stacking plug-in units (see [hot-plug requirements](hotplug.md)).
+
+The only exception are purpose-specific backplanes, e.g. single slot backplanes used to debug plug-in units or to
+upload their firmware in the lab. Such backplanes MAY expose backplane signals on their own connectors (e.g. a debug
+or USB connector). Purpose-specific backplanes MUST NOT be used in field installations.
 
 As a result, ``nwdaq-r3`` platform backplane can be fully passive for its essential purpose.
 There are no mandatory components on the backplane except:
@@ -26,7 +31,7 @@ table lists all connections within the particular backplane connector.
 |JM4        |Reserved | |
 |JM5        |Reserved | |
 |JM6        |Reserved | |
-|JM7        |High power bus             |Carries signals and buses for high power units. ``VBUS_HP`` high power bus capable of delivering ``8 A`` at ``28.8 V`` maximum, ``nwdaq-pbus`` power resource bus, card detect input/output and a chassis ground connection. |
+|JM7        |High power bus             |Carries signals and buses for high power units. ``28 V`` ``VBUS_HP`` high power bus capable of delivering ``8 A``, ``nwdaq-pbus`` power resource bus, card detect input/output and a chassis ground connection. |
 
 /// table-caption
 Backplane connectors and their contents
@@ -109,9 +114,10 @@ the maximum permissible noise level on the bus are TBD. A recommended filter des
 
 ## High power bus ``VBUS_HP``
 
-``VBUS_HP`` bus provides the same functionality as ``VBUS_LP``, with higher voltage levels. The nominal ``VBUS_HP``
-voltage is ``26.4 V``, power availability levels remain the same. The bus voltage is usually referred to as ``28 V``
-despite not being strictly true. Maximum current per unit is ``4 A`` for standard units, yielding ``105 W`` of
+``VBUS_HP`` bus provides the same functionality as ``VBUS_LP``, with higher voltage levels. For convenience, it is
+referred to as a ``28 V`` bus, the same way ``VBUS_LP`` is referred to as a ``5 V`` bus. Its nominal voltage, the
+``pa0`` level, is ``26.4 V`` and the power availability levels and limits are derived from it the same way as for
+``VBUS_LP``. Maximum current per unit is ``4 A`` for standard units, yielding ``105 W`` of
 available power. When appropriate measures are taken on the unit, the maximum current per unit can be ``8 A``
 (``211 W`` of power), if the backplane allows that.
 
@@ -141,6 +147,39 @@ a fire enclosure as specified in IEC 61010-1.
 > [!caution]
 > ``VBUS_HP`` carries high currents and current limiting and inrush current limiting are REQUIRED.
 > See the corresponding section on handling hot-plug events.
+
+
+## Power resource bus ``nwdaq-pbus``
+
+``nwdaq-pbus`` is a single-wire bus used by the power sourcing and sinking units to communicate power resource
+information. It is available on the ``PBUS`` pin of the ``JM7`` connector. Like all backplane signals, it does not leave the
+subrack. Power resource information is exchanged with external equipment by plug-in units through their front panel
+connectors (see [front panel connectors](../application/front-panel-connectors.md)).
+
+The bus is an open-drain line pulled up to ``VBUS_HP`` by the pull-up resistor on the backplane. A unit transmits a
+dominant (low) level by pulling the line to ``GND`` and releases it for a recessive (high) level. The bus carries
+a ``9600 Bd`` serial signal, idling in the recessive state. The line voltage ranges from ``0 V`` to ``VBUS_HP``, all
+units MUST withstand any voltage within this range up to the maximum ``VBUS_HP`` voltage. The bus is operational only
+when ``VBUS_HP`` is present.
+
+The levels are defined relative to the ``VBUS_HP`` voltage, so that a common LIN transceiver capable of operating
+with ``24 V`` systems can be used:
+
+|Parameter                                   |Requirement                                                 |
+|--------------------------------------------|------------------------------------------------------------|
+|Dominant level, transmitter                 |at most ``0.2 × VBUS_HP``, while sinking ``40 mA``           |
+|Recessive leakage current, per unit         |at most ``20 µA`` sunk from the line                         |
+|Capacitance, per unit                       |at most ``100 pF``                                           |
+|Receiver threshold                          |between ``0.2 × VBUS_HP`` and ``0.8 × VBUS_HP``, hysteresis RECOMMENDED |
+|Pull-up current, total                      |at most ``30 mA`` at the maximum ``VBUS_HP`` voltage          |
+
+/// table-caption
+``nwdaq-pbus`` electrical levels
+///
+
+The LIN receiver thresholds of ``0.4 × VBUS_HP`` and ``0.6 × VBUS_HP`` and the LIN transmitter current limit of at
+least ``40 mA`` are within these requirements. An unpowered unit MUST NOT pull the line low. Recommended interface
+circuits are described in the [nwdaq-pbus interface](../application/pbus-interface.md) section.
 
 ## Ethernet data connection over 10Base-T1S
 

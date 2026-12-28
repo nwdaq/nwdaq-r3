@@ -38,11 +38,38 @@ is optimized to allow using PCBs made with simple processes, 2- or 4-layer.
 |T1S_N      |10Base-T1S bus, negative |
 |NBUS_P     |First ``nwdaq-nbus2`` bus, positive |
 |NBUS_N     |First ``nwdaq-nbus2`` bus, negative |
-|Reserved   |Reserved pins for debug, ID LED, etc. |
+|SWDIO      |Serial wire debug, data |
+|SWCLK      |Serial wire debug, clock |
+|TX_SWO     |Serial console transmit (plug-in unit output), shared with serial wire output trace |
+|RX         |Serial console receive (plug-in unit input) |
+|NRST       |Plug-in unit reset, active low |
+|ID         |Identification LED control, active low |
 
 /// table-caption
 ``JM0`` backplane connector signals
 ///
+
+
+### Debug signals
+
+``SWDIO``, ``SWCLK``, ``TX_SWO``, ``RX`` and ``NRST`` provide debug access to the plug-in unit: a serial wire debug
+(SWD) interface, a serial console and a reset line. ``TX_SWO`` is used either as the serial console output or as the
+SWD trace output (SWO). The signals use ``3.3 V`` logic levels. ``NRST`` is an active low, open-drain input of the
+plug-in unit.
+
+> [!warning]
+> The debug signals and the ``ID`` signal are connected directly to the plug-in unit microcontroller or its driver
+> and MUST be properly ESD protected on the plug-in unit. See [debug signal protection](../application/debug-signals.md).
+
+All debug signals are OPTIONAL on both the plug-in unit and the backplane. A purpose-specific backplane MAY route
+them to a debug connector (see [backplane connections](backplane-connections.md)). Any backplane MAY leave them
+unconnected.
+
+
+### Identification LED
+
+The ``ID`` signal lets a plug-in unit light or blink an LED in the chassis to visually identify itself. ``ID`` is an
+active low, open-drain output of the plug-in unit and it MUST be ``5 V`` tolerant.
 
 
 ## JM1
@@ -120,8 +147,7 @@ and the plug-in units. This impedance natively matches ``100Base-T1``, ``1000Bas
 
 ## JM7
 
-``JM7`` connector provides a high power ``VBUS_HP`` bus capable of delivering a maximum of ``8 A`` at a ``28 V``
-nominal voltage (``26.4 V`` centered when the power sources/sinks are in regulation).
+``JM7`` connector provides the ``28 V`` high power ``VBUS_HP`` bus capable of delivering a maximum of ``8 A``.
 
 Additionally, it provides a separate chassis ground connection, a separate card detect input/output
 and a ``nwdaq-pbus`` single-wire bus to communicate all power sources/sinks on the backplane.
@@ -146,6 +172,7 @@ and a ``nwdaq-pbus`` single-wire bus to communicate all power sources/sinks on t
 |CD         |Card detect. Resistor to GND on the backplane, defines the ``VBUS_HP`` current limit. See [card detection](card-detect.md) section. |
 |CH         |Chassis ground. See [grounding concept](grounding.md). |
 |GND        |Plug-in unit main ground connection. |
+|PBUS       |``nwdaq-pbus`` power resource bus. See [backplane connections](backplane-connections.md). |
 |VBUS_HP    |High-power bus connection |
 
 /// table-caption
