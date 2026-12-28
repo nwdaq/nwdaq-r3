@@ -19,6 +19,7 @@ nav = [
 		"mechanical/horizontal-rails.md",
 		"mechanical/front-panels.md",
 		"mechanical/plug-in-units.md",
+		"mechanical/clearances.md",
 	] },
 	{ "Electrical design" = [
 		"electrical/index.md",

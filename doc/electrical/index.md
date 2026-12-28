@@ -21,7 +21,7 @@ the units to adjust their consumption.
 
 Data communication is split into slow and fast interfaces. The ``nwdaq-nbus2`` bus is a slow, very low power bus
 used for control, configuration and low rate data. It is redundant, with an independent second bus. Faster
-communication is provided by the ``10Base-T1S`` multidrop Ethernet bus and by ``100Base-T1/1GBase-T1``
+communication is provided by the ``10Base-T1S`` multidrop Ethernet bus and by ``100Base-T1/1000Base-T1``
 point-to-point Ethernet links.
 
 The backplane connectors are split by their function. Only the ``JM0`` connector with the basic power and data

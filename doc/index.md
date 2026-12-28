@@ -18,7 +18,7 @@ including power rail types, power classes, and redundant communication buses for
 data transfer.
 
 To ensure software compatibility, the [communication protocols](protocols/index.md) section outlines the protocols used on
-the ``nwdaq-nbus2`` bus, as well as the ``10Base-T1S`` and ``100Base-T1/1GBase-T1`` buses. Additionally, this section
+the ``nwdaq-nbus2`` bus, as well as the ``10Base-T1S`` and ``100Base-T1/1000Base-T1`` buses. Additionally, this section
 describes the protocol used for the ``nwdaq-pbus`` bus, which is employed for communicating power resource information.
 
 

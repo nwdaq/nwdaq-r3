@@ -656,7 +656,7 @@
 			)
 		)
 	)
-	(gr_text "C3\nReserved"
+	(gr_text "C3\nUSB_N"
 		(at 212 20 0)
 		(layer "Cmts.User")
 		(uuid "0ee31b87-176d-4744-8db1-02b3e9c31c84")
@@ -884,7 +884,7 @@
 			)
 		)
 	)
-	(gr_text "C2\nReserved"
+	(gr_text "C2\nUSB_P"
 		(at 212 12 0)
 		(layer "Cmts.User")
 		(uuid "db24f3b0-96eb-463c-a335-a8f53d60eb58")

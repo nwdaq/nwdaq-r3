@@ -2,7 +2,7 @@
 
 The backplane provides redundant low power rails, a high power rail, redundant ``nwdaq-nbus2`` communication
 buses, ``nwdaq-pbus`` power resource communication bus, ``10Base-T1S`` multidrop Ethernet bus and
-``100Base-T1/1GBase-T1`` point-to-point links. With the exception of the last one, all interconnections are using
+``100Base-T1/1000Base-T1`` point-to-point links. With the exception of the last one, all interconnections are using
 the bus topology. Point-to-point Ethernet links use the star topology, more on that in the corresponding section.
 There are no external connections going to the backplane except connections allowing backplane stacking.
 
@@ -20,7 +20,7 @@ table lists all connections within the particular backplane connector.
 |Connector  |Name                       |Description |
 |-----------|---------------------------|---------------------------|
 |JM0        |Basic power and data       |Contains the required minimum for a unit. It carries ``VBUS_LP`` low power bus, ``nwdaq-nbus2`` communication bus, ``10Base-T1S`` Ethernet bus, card detect input/output, chassis ground connection. |
-|JM1        |Redundant power and data   |This is a redundancy and data speed extension. It carries an independent ``VBUS_LP2`` low power bus, an independent redundant ``nwdaq-nbus2`` communication bus and a 100Base-T1/1GBase-T1 point-to-point Ethernet link (the actual connected target depends on the backplane design). |
+|JM1        |Redundant power and data   |This is a redundancy and data speed extension. It carries an independent ``VBUS_LP2`` low power bus, an independent redundant ``nwdaq-nbus2`` communication bus, a 100Base-T1/1000Base-T1 point-to-point Ethernet link and a USB 2.0 connection (the actual connected target depends on the backplane design). |
 |JM2        |App specific, star         |Application-specific fanout of 10 differential lanes, connections to other units are dictated by the backplane design. See JM2 addendums for commonly used connections. |
 |JM3        |Reserved | |
 |JM4        |Reserved | |
@@ -176,7 +176,7 @@ circuits and component values are given in the [10Base-T1S termination](../appli
 section.
 
 
-## Ethernet data connection over 100Base-T1/1GBase-T1
+## Ethernet data connection over 100Base-T1/1000Base-T1
 
 
 ## Application specific differential lanes

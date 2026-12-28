@@ -48,7 +48,8 @@ is optimized to allow using PCBs made with simple processes, 2- or 4-layer.
 ## JM1
 
 ``JM1`` connector provides a redundant ``VBUS_LP`` power and a redundant ``nwdaq-nbus2`` data communication.
-For units with higher data transfer requirements, ``100Base-T1/1GBase-T1`` interface is available.
+For units with higher data transfer requirements, ``100Base-T1/1000Base-T1`` interface is available, and a USB 2.0
+connection supporting low speed, full speed and high speed is provided as well.
 
 > [!warning]
 > When speaking of redundancy, there is no point in including the ``JM1`` connector without also including
@@ -66,15 +67,25 @@ For units with higher data transfer requirements, ``100Base-T1/1GBase-T1`` inter
 |-----------|-----------------------------------------------------|
 |GND        |Plug-in unit main ground connection. |
 |VBUS_LP    |Redundant low-power bus connection |
-|SPE_P      |Single-pair Ethernet 100Base-T1/1GBase-T1 bus, positive |
-|SPE_N      |Single-pair Ethernet 100Base-T1/1GBase-T1 bus, negative |
+|SPE_P      |Single-pair Ethernet 100Base-T1/1000Base-T1 bus, positive |
+|SPE_N      |Single-pair Ethernet 100Base-T1/1000Base-T1 bus, negative |
 |NBUS_P     |Redundant ``nwdaq-nbus2`` bus, positive |
 |NBUS_N     |Redundant ``nwdaq-nbus2`` bus, negative |
-|Reserved   |Reserved pins for USB, etc. |
+|USB_P      |USB 2.0 data, positive |
+|USB_N      |USB 2.0 data, negative |
+|Reserved   |Reserved pins |
 
 /// table-caption
 ``JM1`` backplane connector signals
 ///
+
+The ``SPE_P``/``SPE_N`` and ``USB_P``/``USB_N`` pairs MUST be routed as differential pairs with ``100 Ω``
+differential impedance on both the backplane and the plug-in units. This impedance natively matches ``100Base-T1``
+and ``1000Base-T1``. USB 2.0 (nominal ``90 Ω``) tolerates it within its ``±15 %`` impedance tolerance.
+
+> [!note]
+> If the interface supports ``1000Base-T1``, it MUST also support speed auto-negotiation or a fallback to
+> ``100Base-T1``, so it can link with a ``100Base-T1`` only counterpart.
 
 
 ## JM2
@@ -86,6 +97,10 @@ signaling are:
 * a main unit or a USB hub unit using the connector to fan-out its USB downstream ports
 * an Ethernet switch unit connecting individual switch ports to ``JM2`` differential lanes
 * a clock distribution unit using ``JM2`` lanes to distribute differential clock to neighboring units
+
+All ``JM2`` lanes MUST be routed as differential pairs with ``100 Ω`` differential impedance on both the backplane
+and the plug-in units. This impedance natively matches ``100Base-T1``, ``1000Base-T1`` and LVDS. USB 2.0 (nominal
+``90 Ω``) tolerates it within its ``±15 %`` impedance tolerance.
 
 
 ![Backplane connector pinout and suggested routing - JM2](../assets/figures/jm2.svg)

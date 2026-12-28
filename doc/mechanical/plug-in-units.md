@@ -19,7 +19,7 @@ The basic dimensions of a plug-in unit are depicted below:
 ## PCB dimensions
 
 The PCB SHOULD have a rectangular shape, MUST be ``100 mm`` wide and SHOULD be ``73 mm`` long.
-PCB to front panel gap SHOULD be ``2.54 mm`` and PCB to backplane distance SHOULD be ``12.5 mm``.
+PCB to front panel gap SHOULD be ``2.54 mm`` and PCB to backplane distance SHOULD be ``9.96 mm``.
 This distance is optimized for *TE Metral* connectors.
 
 > [!tip]
@@ -52,14 +52,14 @@ and are spaced ``88.90 mm`` apart, centered on the PCB. Refer to the figure abov
 
 Considering the PCB thickness of ``1.60 mm``, PCB surface to the module boundary/``HP`` distance is:
 
-* ``2.50 mm`` on the bottom side of the PCB
+* ``2.50 mm`` on the back side of the PCB
 * ``16.20 mm`` on the front side of the PCB
 
 There MUST be at least ``0.40 mm`` distance between components and the module/``HP`` boundary, which means
 the maximum allowable component height is:
 
-* ``2.10 mm`` for bottom-side components
-* ``15.80 mm`` for front-side components
+* ``2.10 mm`` for back side components
+* ``15.80 mm`` for front side components
 
 > [!caution]
 > If the PCB requires a defined minimum electrical clearance, it MUST consider the neighboring plug-in unit to fully

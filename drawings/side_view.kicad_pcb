@@ -1647,7 +1647,7 @@
 			(xy 100 61) (xy 100 99)
 		)
 		(height 10)
-		(gr_text "128 mm"
+		(gr_text "128.4 mm"
 			(at 89.05 80 90)
 			(layer "Cmts.User")
 			(uuid "3b4a7440-0af4-4df6-8df1-639c8845af5d")
@@ -1664,7 +1664,7 @@
 			(units 3)
 			(units_format 1)
 			(precision 2)
-			(override_value "128")
+			(override_value "128.4")
 		)
 		(style
 			(thickness 0.2)
